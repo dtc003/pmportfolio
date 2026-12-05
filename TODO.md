@@ -29,7 +29,7 @@ Decided so far:
 Still to do:
 - [ ] Drop in photos at these paths in `public/assets/img/storyline/` (placeholders show until then):
   - `mock-trial-team.jpg`, `brazil-photo-1.jpg`, `brazil-photo-2.jpg`
-  - `creamies-site.jpg` (screenshot of the site, ~16:9)
+  - [x] `creamies-site.jpg` (added: screenshot of creamies.com, Dec 2026)
   - `origin-medallion.jpg` (Presidential Scholars medallion; no clearly licensed public image found)
 - [ ] Logos for Innosight, Sandbox, Ballard Center, Creamies, AI Foundry (text wordmarks for now)
 - [ ] Mock Trial loop chart: "Build case" and "Judge feedback" labels sit on top of the loop arcs; nudge the nodes or arcs apart

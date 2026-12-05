@@ -7,7 +7,7 @@ origin-eagle.jpg: "Gerald Ford Eagle Scout medal", Gerald R. Ford Presidential M
 Brazil outline (inline SVG in index.html): simplified from johan/world.geo.json (derived from Natural Earth, public domain).
 
 Not yet sourced (labeled placeholders show until these files are added at these exact paths):
-- creamies-site.jpg: screenshot of the Creamies website
+(creamies-site.jpg added Dec 2026: screenshot of creamies.com)
 - mock-trial-team.jpg: BYU mock trial team photo
 - brazil-photo-1.jpg, brazil-photo-2.jpg: personal photos from Goiânia
 - origin-medallion.jpg: Presidential Scholars medallion (no clearly licensed image found)
