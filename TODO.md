@@ -32,6 +32,7 @@ Still to do:
   - `creamies-site.jpg` (screenshot of the site, ~16:9)
   - `origin-medallion.jpg` (Presidential Scholars medallion; no clearly licensed public image found)
 - [ ] Logos for Innosight, Sandbox, Ballard Center, Creamies, AI Foundry (text wordmarks for now)
+- [ ] Mock Trial loop chart: "Build case" and "Judge feedback" labels sit on top of the loop arcs; nudge the nodes or arcs apart
 - [ ] Review copy and illustrative bits: speaker monograms, interview quotes, Portuguese line, Brazil route cities, "Flight Log" title
 - [ ] Commit the branch and deploy
 
@@ -51,7 +52,7 @@ Still to do:
 
 ## 4. Cleanup and existing content
 
-- [ ] Portfolio: replace the "Your next project goes here" placeholder card with real projects
+- [x] Portfolio: replace the "Your next project goes here" placeholder card with real projects (Objection Oracle added as the lead project; placeholder removed)
 - [ ] Portfolio: rewrite the generic "Interactive Learning Platform" project description
 - [ ] Essays: replace the 3 sample cards and `lorem-ipsum-post.html` with real essays
 
