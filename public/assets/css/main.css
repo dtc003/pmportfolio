@@ -1272,3 +1272,37 @@ footer p {
   .about-photo { width: 140px; height: 140px; }
   .award-photos { grid-template-columns: 1fr; }
 }
+
+/* Photo tiles: Off the clock (About) and In the room (Awards) */
+.tile-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin: 40px 0 14px;
+}
+.tile-label--sm { margin-top: 28px; }
+.photo-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.photo-tiles figure { margin: 0; }
+.photo-tiles img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.photo-tiles figcaption {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+@media (max-width: 760px) {
+  .photo-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

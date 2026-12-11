@@ -31,7 +31,8 @@ Still to do:
 - [x] Innosight chapter + portfolio: Decision Architecture Map (live LANL-model rebuild) replaces the placeholder org chart
 - [x] Photos from the 'Portfolio website Photos' album: headshot (portfolio About), mock trial team (homepage), case competition wins (portfolio Awards); Brazil photos (homepage)
 - [x] Presidential Scholar medal photo (homepage origin chapter)
-- [ ] Personality shots (wakeboarding, tennis, sunset, trail) and action shots (presenting, at the desk, classroom): decide where they go
+- [x] Portfolio: 'Off the clock' row (About) and 'In the room' case competition shots (Awards)
+- [ ] Unused album shots: two at laptops, at the desk with monitors, two classroom photos
 - [x] Creamies chapter: real creamies.com homepage, linked to the live site
 - [ ] Logos for Innosight, Sandbox, Ballard Center, Creamies, AI Foundry (text wordmarks for now)
 - [ ] Review copy and illustrative bits: speaker monograms, interview quotes, Portuguese line, Brazil route cities, "Flight Log" title

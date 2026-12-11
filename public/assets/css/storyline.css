@@ -773,3 +773,16 @@ html.anim [data-reveal] .track li.pop { transform: translateY(6px); }
   .viz--loop { grid-template-columns: 1fr; }
   .viz--loop .callout::before { display: block; }
 }
+
+/* Media beside its caption, for stacked full-width cards (origin chapter) */
+.viz--side {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.viz--side figcaption { margin: 0; font-size: 0.95rem; }
+@media (max-width: 640px) {
+  .viz--side { grid-template-columns: 1fr; gap: 12px; }
+  .viz--side .media-frame { max-width: 260px; }
+}
