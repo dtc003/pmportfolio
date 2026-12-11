@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breeze Campus Crew</title>
+<meta name="claude:search" content="A clickable prototype of a campus ambassador platform for an airline. Ambassadors track altitude points, take social media challenges, chat, climb individual and university leaderboards and redeem rewards; a brand team view reviews submissions, browses ambassador posts with engagement metrics, builds challenges and compares campuses. Sky-blue and navy interface with boarding-pass challenge cards and a departure-board leaderboard, similar to SocialLadder and Dash Social.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a work tool with an airline's warmth: quick, friendly, polished
+   IDEA a flight deck: points are altitude, challenges are boarding passes, leaderboards are a departure board
+   PICTURE the altitude climb: tier bands as layers of sky, a plane climbing through the season, a dashed path to the next tier
+   COLOUR white and sky-mist grounds, deep navy sidebar and boards, sky blue leads, coral only for alerts
+   TYPE Breeze system: Poppins 700 for headings and figures, Open Sans for text
+   LAYOUT white top nav like flybreeze.com, navy-and-blue page titles, Breeze-style footer; one column under 900px */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#ffffff);--surf:light-dark(#fff,#fff);--surf2:light-dark(#f3f7fd,#f3f7fd);--line:light-dark(#e5e7eb,#1d3761);--ink:light-dark(#001633,#e9f1ff);--mute:light-dark(#6b7280,#9fb2d2);--navy:#002859;--navy2:#00224d;--sky:light-dark(#1f74df,#5ab0ff);--skyt:light-dark(#ecf4ff,#12305f);--coral:#ef4444;--ok:light-dark(#0b7f53,#4fd6a1);--okt:light-dark(#e1f5eb,#0f3a2c);--warn:light-dark(#9a5800,#ffc160);--warnt:light-dark(#fff1d9,#3b2a0b);--bad:light-dark(#c62828,#ff8f78);--badt:light-dark(#fdecec,#3d1710);--b0:light-dark(#f7fbff,#0c2146);--b1:light-dark(#ecf4ff,#0f2954);--b2:light-dark(#d9eaff,#123163);--b3:light-dark(#c1ddff,#163a74);--b4:light-dark(#9cc6fa,#1b4588);--cloud:light-dark(#ffffff,#3a64a8);--hill:light-dark(#d9eaff,#14384a);--wm:light-dark(#002859,#ffffff)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,h5,.big,.ttl,.btn,.tier,.stub b,.mini dd,.figs dd,.sel3 dd,.mg dd,.br .rk,.br .al,.brand b,.cost,.lh b,.prize b,.fh,.seg button,.chip,.pass h3,.youmk>span,.board .bh{font-family:Poppins,"Open Sans",system-ui,sans-serif}
+h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.i{flex:none;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.proto{margin:0;background:var(--skyt);color:var(--navy);font-size:12.5px;font-weight:600;text-align:center;padding:6px 16px;line-height:1.4}
+.app{display:flex;flex-direction:column;min-height:100%}
+.side{position:sticky;top:0;z-index:30;background:var(--surf);border-bottom:1px solid var(--line);display:flex;align-items:stretch;gap:26px;padding:0 max(3vw,16px);min-height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--wm);flex:none}
+.wm{position:relative;display:inline-block;font:700 27px/1 Poppins,sans-serif;letter-spacing:-.02em;color:var(--wm);padding-top:6px}
+.wm svg{position:absolute;left:52%;top:-6px;width:22px;height:16px}
+.cc{font-size:12px;font-weight:700;color:var(--sky);background:var(--skyt);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{display:flex;align-items:center;gap:7px;padding:0 11px;color:var(--ink);text-decoration:none;font:600 13px/1 Poppins,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;flex:none;border-bottom:3px solid transparent;border-top:3px solid transparent;min-height:44px}
+.nav a:hover{color:var(--sky)}
+.nav a.on{color:var(--sky);border-bottom-color:var(--sky)}
+.nav .i{display:none}
+.nav .ct{background:var(--coral);color:#fff;border-radius:999px;font-size:11px;padding:2px 7px;font-weight:700;letter-spacing:0}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.ib{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.ib .dot{position:absolute;top:6px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.usr{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.2;border:0;background:none;padding:4px 6px 4px 4px;border-radius:999px;cursor:pointer;text-align:left;min-height:44px;font-weight:600}
+.usr:hover{background:var(--surf2)}
+.usr small{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
+.usr svg{color:var(--mute)}
+.um{width:250px;padding:8px}
+.mi{display:block;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;min-height:42px}
+.mi:hover{background:var(--surf2)}
+.seg{display:inline-flex;background:var(--surf2);border-radius:999px;padding:4px;gap:2px;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px;color:var(--mute);min-height:36px;white-space:nowrap}
+.seg button.on{background:var(--sky);color:#fff}
+.av{--h:210;flex:none;width:36px;height:36px;border-radius:50%;background:hsl(var(--h) 62% 44%);color:#fff;font-weight:700;font-size:13px;display:inline-grid;place-items:center;letter-spacing:.01em}
+.av.s{width:28px;height:28px;font-size:11px}
+.av.l{width:52px;height:52px;font-size:18px}
+.av.adm{background:var(--navy)}
+.main{flex:1;display:flex;flex-direction:column;align-items:stretch}
+.top{position:relative;padding:34px max(3vw,16px) 4px;max-width:1320px;width:100%;min-height:118px}
+.top h1{font-size:clamp(30px,3.2vw,40px);font-weight:700;letter-spacing:-.01em;line-height:1.1;position:relative;z-index:1}
+.top .sub{font-family:Poppins,sans-serif;color:var(--sky);font-weight:700;font-size:clamp(17px,1.7vw,22px);margin-top:6px;position:relative;z-index:1}
+.top .clouds{position:absolute;right:max(3vw,16px);top:6px;width:min(420px,45%);height:120px;pointer-events:none}
+.view{padding:22px max(3vw,16px) 56px;display:flex;flex-direction:column;gap:22px;max-width:1320px;width:100%}
+.sample{font-size:13px;color:var(--mute)}
+.foot{background:var(--surf);border-top:1px solid var(--line);margin-top:auto}
+.fin{max-width:1320px;padding:44px max(3vw,16px) 30px;display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:48px}
+.fl{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.fh{color:var(--sky);font-size:20px;font-weight:700;margin-top:14px}
+.fs{color:var(--mute);font-size:14px;max-width:34ch}
+.soc{display:flex;gap:14px;margin-top:14px}
+.soc a{color:var(--ink);display:grid;place-items:center;width:36px;height:36px;border-radius:10px}
+.soc a:hover{background:var(--surf2)}
+.soc svg{width:22px;height:22px}
+.fc{font-size:12.5px;color:var(--mute);margin-top:8px}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.fcols h5{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--mute);font-family:"Open Sans",sans-serif}
+.fcols a{display:block;color:var(--ink);text-decoration:none;font-size:14.5px;padding:5px 0}
+.fcols a:hover{color:var(--sky);text-decoration:underline}
+@media(max-width:1180px){.usr div{display:none}.cc{display:none}}
+@media(max-width:900px){.side{flex-wrap:wrap;gap:0 10px;padding-top:8px}.side .brand{order:1;min-height:52px}.tools{order:2;margin-left:auto}.nav{order:3;flex:0 0 100%;margin:0 -8px}.top .clouds{width:220px;opacity:.7}}
+@media(max-width:760px){.fin{grid-template-columns:minmax(0,1fr);gap:30px}.fcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.top{padding-top:22px;min-height:0}.top .clouds{display:none}.seg{flex:1}.seg button{flex:1;padding:8px 8px}.fbar .seg{flex:1 1 100%}.wm{font-size:24px}}
+</style>
+<style>
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:22px}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ph a,.lnk{font-size:14px;font-weight:600;text-decoration:none;color:var(--sky);background:none;border:0;cursor:pointer;padding:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+@media(max-width:1100px){.cols3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:820px){.cols,.cols3{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:11px 20px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer;background:var(--sky);color:#fff;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:light-dark(#fff,#04231a)}
+.btn.bad{background:var(--surf);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent)}
+.btn.sm{min-height:36px;padding:7px 14px;font-size:14px;border-radius:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--skyt);color:var(--sky)}
+.pill.ok{background:var(--okt);color:var(--ok)}.pill.warn{background:var(--warnt);color:var(--warn)}.pill.bad{background:var(--badt);color:var(--bad)}.pill.mute{background:var(--surf2);color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.chip .n{font-weight:700;opacity:.7}
+.sel{border:1px solid var(--line);background:var(--surf);border-radius:12px;padding:9px 12px;min-height:42px;font-size:15px}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.fld input,.fld textarea,.fld select{border:1px solid var(--line);background:var(--surf);border-radius:12px;padding:11px 13px;font-size:16px;font-weight:400}
+.fld textarea{min-height:84px;resize:vertical}
+.fld small{font-weight:500;color:var(--mute)}
+.err{color:var(--bad);font-size:13.5px;font-weight:600;min-height:1em}
+.empty{padding:36px 18px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.plat{display:inline-flex;gap:4px;align-items:center}
+.plat svg{width:18px;height:18px}
+.p-ig{color:#d62f73}.p-tt{color:var(--ink)}.p-x{color:var(--ink)}
+.tnum{font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+</style>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:28px;padding:24px}
+.hl{display:flex;flex-direction:column;gap:12px}
+.hl .lbl{color:var(--mute);font-weight:600;font-size:14px}
+.big{font-size:clamp(44px,5vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.big span{font-size:22px;letter-spacing:0;color:var(--mute);font-weight:700}
+.tier{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13.5px;background:var(--navy);color:#fff;margin-right:6px}
+.meter{height:10px;background:var(--surf2);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),#7cc4ff);border-radius:6px;transition:width .8s ease}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:6px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.mini dt{font-size:13px;color:var(--mute);font-weight:600}
+.mini dd{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig{position:relative;min-height:340px;border-radius:16px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:inherit}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}}
+.pass{--nb:var(--surf);position:relative;display:grid;grid-template-columns:minmax(0,1fr) 108px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surf);border-radius:14px;padding:0;cursor:pointer;color:var(--ink);transition:transform .15s ease,border-color .15s}
+.pass:hover{border-color:var(--sky);transform:translateY(-2px)}
+.pass .pm{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.pass .pr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);font-weight:600}
+.pass h3{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.pass .due{font-size:13.5px;color:var(--mute)}
+.pass .due.soon{color:var(--bad);font-weight:600}
+.pass .stub{border-left:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--skyt);border-radius:0 13px 13px 0;position:relative;padding:10px 6px}
+.pass .stub::before,.pass .stub::after{content:"";position:absolute;left:-10px;width:18px;height:18px;border-radius:50%;background:var(--nb)}
+.pass .stub::before{top:-10px}.pass .stub::after{bottom:-10px}
+.stub b{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--sky);line-height:1}
+.stub span{font-size:12.5px;font-weight:700;color:var(--mute)}
+.passes{display:grid;gap:14px}
+.passes .pass{--nb:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.pgrid .pass{--nb:var(--bg)}
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .grow{flex:1;min-width:0}
+.row .t{font-weight:600;line-height:1.3}
+.row .s{font-size:13px;color:var(--mute)}
+.row .v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.me{background:var(--skyt);margin:0 -10px;padding:11px 10px;border-radius:12px;border-top-color:transparent}
+.up{color:var(--ok);font-weight:700;font-size:13px}.dn{color:var(--bad);font-weight:700;font-size:13px}
+</style>
+
+<style>
+.board{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:6px 18px 10px;overflow:hidden}
+.bh,.br{display:grid;grid-template-columns:52px minmax(0,2.2fr) minmax(0,1.2fr) 120px 120px 54px;gap:12px;align-items:center}
+.bh{font-size:13px;color:var(--mute);font-weight:600;padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.br{padding:11px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.br:last-child{border-bottom:0}
+.br .rk{font-size:18px;font-weight:700;color:var(--navy);text-align:center;background:var(--skyt);border-radius:10px;padding:5px 0}
+.br .rk.g{background:#ffe7a3;color:#5c4200}.br .rk.s2{background:#e5e9f0;color:#1d2a40}.br .rk.b{background:#f8d3bb;color:#6b2e0a}
+.br .nm{display:flex;align-items:center;gap:10px;font-weight:600}
+.br .nm small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.br .code{font-weight:700;letter-spacing:.04em;color:var(--sky);margin-right:8px}
+.br .al{font-weight:700;font-size:17px;text-align:right}
+.br .st{font-weight:600;font-size:13.5px}
+.br .ch{text-align:right}
+.br.you{background:var(--skyt);border-radius:12px;margin:2px -10px;padding:11px 10px;border-bottom-color:transparent}
+.bh .r,.br .r{text-align:right}
+.st0{color:#6b7280}.st1{color:#0e7490}.st2{color:#1f74df}.st3{color:#002859}.st4{color:#b45309}
+.prize{display:flex;gap:18px;align-items:center;background:var(--skyt);color:var(--ink);border-radius:20px;padding:20px 24px;flex-wrap:wrap}
+.prize b{font-size:19px;display:block;letter-spacing:-.01em}
+.prize p{color:var(--mute);font-size:14.5px}
+.prize .grow{flex:1;min-width:220px}
+@media(max-width:700px){.bh,.br{grid-template-columns:40px minmax(0,1fr) 92px 44px}.bh .h3,.br .h3,.bh .h4,.br .h4{display:none}.br .rk{font-size:16px}}
+.chat{display:grid;grid-template-columns:290px minmax(0,1fr);height:calc(100vh - 180px);min-height:520px;padding:0;overflow:hidden}
+.chl{border-right:1px solid var(--line);overflow-y:auto;padding:12px}
+.chl h3{font-size:13px;color:var(--mute);font-weight:700;padding:12px 10px 6px}
+.cb{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px;border-radius:12px;cursor:pointer;text-align:left;min-height:52px}
+.cb:hover{background:var(--surf2)}
+.cb.on{background:var(--skyt)}
+.cb .grow{flex:1;min-width:0}
+.cb .t{font-weight:700;font-size:14.5px;display:block}
+.cb .s{font-size:13px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb .u{background:var(--coral);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.hash{width:36px;height:36px;border-radius:10px;background:var(--surf2);display:grid;place-items:center;font-weight:800;color:var(--sky);flex:none}
+.chm{display:flex;flex-direction:column;min-height:0}
+.chh{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.chh b{display:block}.chh small{color:var(--mute);font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:10px;max-width:78%}
+.msg .bb{background:var(--surf2);border-radius:4px 16px 16px 16px;padding:10px 14px}
+.msg .who{font-size:13px;font-weight:700;margin-bottom:2px}
+.msg .who span{font-weight:500;color:var(--mute);margin-left:6px}
+.msg.mine{align-self:flex-end;flex-direction:row-reverse}
+.msg.mine .bb{background:var(--sky);color:#fff;border-radius:16px 4px 16px 16px}
+.msg.mine .who span{color:#ffffffbb}
+.msg.ann .bb{background:var(--warnt);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.typing{color:var(--mute);font-size:13.5px;font-style:italic;padding:0 20px 8px;min-height:22px}
+.cin{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);align-items:center}
+.cin input{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 14px;font-size:16px;min-height:46px}
+.ro{padding:14px 20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:760px){.chat{grid-template-columns:minmax(0,1fr);height:auto}.chl{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px}.chl h3{display:none}.cb{flex:none;width:auto}.cb .s{display:none}.msgs{height:52vh}.msg{max-width:92%}}
+</style>
+
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.card{border:1px solid var(--line);background:var(--surf);border-radius:16px;overflow:hidden;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;color:var(--ink);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--sky)}
+.thumb{position:relative;aspect-ratio:4/5;background:var(--surf2);overflow:hidden}
+.thumb>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pb{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:10px;background:#fffffff0;display:grid;place-items:center;color:#0a1c3a}
+.pb svg{width:18px;height:18px}
+.thumb .pill{position:absolute;top:12px;right:10px}
+.thumb .fm{position:absolute;bottom:10px;left:10px;background:#0a1c3acc;color:#fff;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700}
+.card .cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.who2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.2}
+.who2 b{display:block}.who2 small{color:var(--mute);font-size:12.5px}
+.cap{font-size:13.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.stats{display:flex;gap:12px;font-size:13px;font-weight:700;color:var(--ink);flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stats span{display:inline-flex;align-items:center;gap:4px}
+.stats svg{width:15px;height:15px;color:var(--mute)}
+.stats .er{margin-left:auto;color:var(--ok)}
+.fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--surf);border:1px solid var(--line);border-radius:20px}
+.figs>div{padding:18px 20px;border-left:1px solid var(--line)}
+.figs>div:first-child{border-left:0}
+.figs dt{font-size:13.5px;color:var(--mute);font-weight:600}
+.figs dd{margin:4px 0 0;font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.figs .d{font-size:13px;font-weight:700;margin-top:4px;color:var(--mute)}
+@media(max-width:700px){.figs{grid-template-columns:1fr 1fr}.figs>div{border-left:0;border-top:1px solid var(--line)}.figs>div:nth-child(-n+2){border-top:0}.figs>div:nth-child(even){border-left:1px solid var(--line)}}
+.ttl{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+.lead{color:var(--mute);font-size:16px;margin-top:8px;max-width:70ch}
+.hb{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;font-size:14px}
+.hb .bar{height:14px;background:var(--surf2);border-radius:7px;overflow:hidden}
+.hb .bar i{display:block;height:100%;background:var(--sky);border-radius:7px}
+.hb .v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.hb .nm{display:flex;gap:8px;align-items:center;font-weight:600}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.cl{cursor:pointer}
+tbody tr.cl:hover td{background:var(--surf2)}
+.rq{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+.rq:first-child{border-top:0;padding-top:4px}
+.rq .thumb{border-radius:12px;cursor:pointer}
+.checks{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:600;margin-top:8px}
+.checks .y{color:var(--ok)}.checks .n{color:var(--bad)}
+.ra{display:flex;flex-direction:column;gap:8px;min-width:190px}
+.url{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+@media(max-width:700px){.rq{grid-template-columns:90px minmax(0,1fr)}.ra{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;min-width:0}}
+</style>
+
+<style>
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rung{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surf);display:flex;flex-direction:column;gap:6px}
+.rung.cur{border:2px solid var(--sky);background:var(--skyt)}
+.rung.got{opacity:.8}
+.rung b{font-size:16px}
+.rung .ft{font-size:13px;color:var(--mute);font-weight:600}
+.rung ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}
+@media(max-width:1000px){.ladder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.ladder{grid-template-columns:minmax(0,1fr)}}
+.store{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.item{border:1px solid var(--line);border-radius:18px;background:var(--surf);overflow:hidden;display:flex;flex-direction:column}
+.item .art{height:128px;position:relative;overflow:hidden}
+.item .art svg{position:absolute;inset:0;width:100%;height:100%}
+.item .ib2{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item h3{font-size:16.5px;font-weight:700}
+.item p{font-size:13.5px;color:var(--mute);flex:1}
+.item .ft2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item .cost{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--skyt);color:var(--ink);border-radius:20px;padding:22px 26px}
+.bal .big{color:var(--ink)}.bal .big span{color:var(--mute)}
+.bal p{color:var(--mute);font-size:14.5px;margin-top:6px;max-width:60ch}
+.bal .big{font-size:clamp(40px,5vw,56px);margin:4px 0 0;color:var(--ink);line-height:1.05}
+@media(max-width:600px){.bal{grid-template-columns:minmax(0,1fr)}}
+.scrim{position:fixed;inset:0;background:#04102acc;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.scrim.show{display:flex}
+.mbox{background:var(--surf);border-radius:22px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow-y:auto;box-shadow:0 20px 60px #0007;animation:pop .2s ease}
+.mbox.w{width:min(980px,100%)}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surf);z-index:2}
+.mh h2{font-size:20px}
+.mb{padding:20px 22px 24px;display:flex;flex-direction:column;gap:16px}
+.ban{height:180px;position:relative;border-radius:16px;overflow:hidden}
+.ban svg{position:absolute;inset:0;width:100%;height:100%}
+.reqs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.reqs li{display:flex;gap:10px;align-items:flex-start}
+.reqs li svg{color:var(--ok);margin-top:2px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{background:var(--surf2);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;cursor:pointer}
+.tag:hover{border-color:var(--sky)}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.f2{grid-template-columns:minmax(0,1fr)}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--surf);z-index:90;transform:translateX(105%);transition:transform .25s ease;box-shadow:-20px 0 60px #0005;overflow-y:auto}
+.drawer.show{transform:none}
+.dimg{aspect-ratio:4/5;position:relative;max-height:440px;width:100%;overflow:hidden;background:var(--surf2)}
+.dimg svg{position:absolute;inset:0;width:100%;height:100%}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:14px}
+.mg div{padding:10px 12px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.mg div:nth-child(4n+1){border-left:0}.mg div:nth-child(-n+4){border-top:0}
+.mg dt{font-size:12.5px;color:var(--mute);font-weight:600}
+.mg dd{margin:0;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:100;transition:.25s;max-width:calc(100% - 32px);display:flex;gap:10px;align-items:center;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.pop{position:absolute;top:56px;right:0;width:min(360px,calc(100vw - 32px));background:var(--surf);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #0a1c3a33;z-index:50;padding:8px 14px;display:none}
+.pop.show{display:block}
+.pop .row{font-size:14px}
+.prev{background:var(--bg);border-radius:16px;padding:16px}
+</style>
+<style>
+.skyp{padding:18px}
+.skyp .ph{margin-bottom:12px;align-items:center}
+.sel3{display:flex;gap:26px;margin:0;flex-wrap:wrap}
+.sel3 dt{font-size:12.5px;color:var(--mute);font-weight:600}
+.sel3 dd{margin:0;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.skyp .fig{min-height:440px}
+.skyp .sample{margin-top:10px}
+.rl{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1.4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.br[data-act]{cursor:pointer}
+.br[data-act]:hover{background:var(--surf2)}
+.br.picked{background:#fff;box-shadow:inset 0 0 0 2px var(--sky);border-radius:12px;margin:2px -10px;padding:11px 10px;border-bottom-color:transparent}
+.sky{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.layer{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:center;padding:20px 230px 20px 22px;min-height:118px;overflow:hidden}
+.layer.l4{background:var(--b4)}.layer.l3{background:var(--b3)}.layer.l2{background:var(--b2)}.layer.l1{background:var(--b1)}.layer.l0{background:var(--b0)}
+.layer::before,.layer::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--cloud),transparent);opacity:.75;pointer-events:none}
+.layer::before{width:220px;height:60px;top:8%;left:46%}
+.layer::after{width:150px;height:44px;bottom:6%;left:72%;opacity:.55}
+.layer.l3::before{left:62%;top:58%}.layer.l1::before{left:38%;top:12%}.layer.l2::after{left:30%}.layer.l4::after{left:84%;bottom:60%}
+.layer>*{position:relative;z-index:1}
+.layer.cur{box-shadow:inset 0 0 0 3px var(--sky)}
+.lh b{font-size:19px;display:block;letter-spacing:-.01em}
+.lh span{font-size:13px;color:var(--mute);font-weight:600;display:block}
+.lh em{font-style:normal;font-size:12.5px;font-weight:700;display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--surf)}
+.layer.cur .lh em{background:var(--sky);color:#fff}
+.layer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.layer li{background:color-mix(in srgb,var(--surf) 82%,transparent);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;display:inline-flex;gap:7px;align-items:center}
+.layer.lock li{color:var(--mute)}
+.layer li svg{flex:none}
+.layer.got li svg{color:var(--ok)}
+.youmk{position:absolute!important;right:22px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;animation:bob 3s ease-in-out infinite}
+.youmk>span{display:inline-flex;align-items:center;gap:6px;background:var(--surf);border-radius:999px;padding:4px 12px 4px 4px;box-shadow:0 4px 14px #0a1c3a26;white-space:nowrap}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media(max-width:700px){.layer{grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:10px}.layer.cur{padding-bottom:66px}.youmk{right:14px;bottom:12px!important}.skyp .fig{min-height:380px}#balfig{min-height:430px}.sel3{gap:18px;width:100%}.skyp{padding:14px}}
+</style>
+
+<p class="proto" role="note">Prototype for discussion. This is not an official Breeze Airways tool, and all names and numbers are sample data.</p>
+<div class="app">
+  <header class="side">
+    <a class="brand" href="#" aria-label="Breeze Campus Crew home"><span class="wm">Breeze<svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 9.5l5 4.5L20 2" fill="none" stroke="#1f74df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cc">Campus Crew</span></a>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <div class="tools" id="tools"></div>
+  </header>
+  <div class="main">
+    <section class="top" id="top"></section>
+    <main class="view" id="view"></main>
+    <footer class="foot" id="foot"></footer>
+  </div>
+</div>
+<div class="scrim" id="modal"></div>
+<aside class="drawer" id="drawer" aria-label="Post details"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const ri=(a,b)=>Math.floor(a+rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const kf=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.round(n));
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const DAY=864e5;
+const md=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const hm=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const daysFrom=n=>new Date(TODAY.getTime()+n*DAY);
+function ago(d){const m=Math.round((Date.now()-d)/6e4);if(m<1)return'just now';if(m<60)return m+'m ago';const h=Math.round(m/60);if(h<24)return h+'h ago';const dd=Math.round(h/24);if(dd<7)return dd+'d ago';return md(d)}
+function when(d){const t=new Date(d);const sd=new Date(t);sd.setHours(0,0,0,0);const df=Math.round((TODAY-sd)/DAY);return df===0?hm(t):df===1?'Yesterday '+hm(t):t.toLocaleDateString('en-US',{weekday:'short'})+' '+hm(t)}
+
+const IC={altitude:'M3 17l6-6 4 4 8-8M14 7h7v7',challenges:'M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM15 6v12',leaderboard:'M5 20v-6M12 20V4M19 20v-10',messages:'M4 5h16v11H9l-5 4z',rewards:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',posts:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',overview:'M4 20V10M10 20V4M16 20v-7M21 20H3',social:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z',review:'M4 12l5 5L20 6',manage:'M5 21V4h11l-2 4 2 4H5',campuses:'M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z',comment:'M4 5h16v11H9l-5 4z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',share:'M4 12v8h16v-8M12 3v13M7 8l5-5 5 5',save:'M6 3h12v18l-6-4-6 4z',plus:'M12 5v14M5 12h14',close:'M6 6l12 12M18 6L6 18',send:'M3 11l18-8-8 18-2-8z',copy:'M8 8h12v12H8zM4 16V4h12',check:'M4 12l5 5L20 6',x:'M6 6l12 12M18 6L6 18',lock:'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',star:'M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9z'};
+const ico=(n,s=20)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const PL={ig:{n:'Instagram',svg:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/>'},tt:{n:'TikTok',svg:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.6 3 2.6 5 5.5 5.3"/>'},x:{n:'X',svg:'<path d="M4 4l16 16M20 4L4 20"/>'}};
+const pIco=p=>`<svg class="i p-${p}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${PL[p].n}">${PL[p].svg}</svg>`;
+
+const TIERS=[{n:'Ground',lo:0,hi:2500,perks:['Welcome kit and stickers','Access to open challenges']},{n:'Takeoff',lo:2500,hi:7500,perks:['Breeze crew tee','Early access to new challenges']},{n:'Climb',lo:7500,hi:15000,perks:['Free checked bag each semester','Crew hoodie']},{n:'Cruising',lo:15000,hi:30000,perks:['Two seat upgrades a semester','Quarterly call with the brand team']},{n:'Stratosphere',lo:30000,hi:45000,perks:['A round-trip flight','Reference letter from Breeze marketing']}];
+const tierOf=v=>{let i=0;TIERS.forEach((t,k)=>{if(v>=t.lo)i=k});return i};
+
+const UNI=[['ucf','University of Central Florida','UCF','Orlando','MCO',212],['usf','University of South Florida','USF','Tampa','TPA',150],['cofc','College of Charleston','CofC','Charleston','CHS',350],['odu','Old Dominion University','ODU','Norfolk','ORF',190],['uconn','University of Connecticut','UConn','Hartford','BDL',225],['byu','Brigham Young University','BYU','Provo','PVU',30],['unlv','University of Nevada, Las Vegas','UNLV','Las Vegas','LAS',12],['ncsu','NC State University','NC State','Raleigh','RDU',0],['tulane','Tulane University','Tulane','New Orleans','MSY',170],['uri','University of Rhode Island','URI','Providence','PVD',260]];
+const ROSTER={ucf:['Maya Chen','Diego Ramirez','Aaliyah Brooks','Ethan Park'],usf:['Sofia Alvarez','Marcus Bell','Hannah Liu','Noah Kim'],cofc:['Caroline Hayes','Will Prescott','Imani Ward'],odu:['Tyler Grant','Jasmine Ortiz','Kevin Osei'],uconn:['Emma Russo','Liam Walsh','Priya Shah','Ava Morales'],byu:['Jacob Allred','Mckenna Taylor','Spencer Hale'],unlv:['Gabriel Santos','Kayla Nguyen','Devin Ross'],ncsu:['Olivia Bennett','Malik Johnson','Grace Whitfield','Ryan Patel'],tulane:['Isabella Fontenot','Jack Thibodeaux','Zoe Martin'],uri:['Nora Sullivan','Ben Costa','Lily Tran']};
+const FIXED={'Sofia Alvarez':29850,'Caroline Hayes':24300,'Jacob Allred':21760,'Maya Chen':18420};
+function mkHist(alt){const w=Array.from({length:14},(_,i)=>.3+rnd()*1.7*(i>9?1.3:1));const t=w.reduce((s,x)=>s+x,0);let c=0;const h=[0];w.forEach(x=>{c+=x/t*alt;h.push(Math.round(c))});h[14]=alt;return h}
+const HIST=[0,600,1300,2600,3400,4900,6200,7800,9100,10400,12100,13600,15200,16900,18420];
+
+const CH0=[
+ {id:'c1',title:'Window seat golden hour',plat:['ig'],fmt:'Reel',pts:1500,due:9,scene:'window',brief:'Film the view from your window seat at takeoff or landing. Keep it 7 to 20 seconds and catch golden hour if you can.',reqs:['Tag @flybreeze in the post','Name your route in the caption, like MCO to PVD','Add #BreezeAmbassador so we can count it'],tags:['#BreezeWindowSeat','#FlyBreeze','#BreezeAmbassador']},
+ {id:'c2',title:'The nonstop route home',plat:['tt'],fmt:'TikTok',pts:2000,due:14,scene:'skyline',brief:'Make a 15 to 45 second TikTok about getting home from campus, and what changes when the flight is nonstop.',reqs:['Hook in the first two seconds','Show your campus airport','Add #BreezeAmbassador so we can count it'],tags:['#FlyBreeze','#BreezeCampus','#BreezeAmbassador']},
+ {id:'c3',title:'Spring break, sorted',plat:['ig'],fmt:'Carousel',pts:1200,due:35,scene:'beach',brief:'A 5 to 8 slide carousel guide to one spring break spot you can reach nonstop from your campus airport. Where to eat, stay and swim.',reqs:['At least five slides','Last slide: your ambassador code','Add #BreezeAmbassador so we can count it'],tags:['#BreezeSpringBreak','#FlyBreeze','#BreezeAmbassador']},
+ {id:'c4',title:'Tag your travel buddy',plat:['x'],fmt:'Post',pts:400,due:4,scene:'tail',brief:'Quote-post the newest Breeze route announcement and tag the friend you would take.',reqs:['Quote the @flybreeze post','Tag one friend','Add #BreezeAmbassador'],tags:['#FlyBreeze','#BreezeAmbassador']},
+ {id:'c5',title:'Table day takeover',plat:['ig'],fmt:'Story',pts:800,due:6,scene:'campus',brief:'Host a Breeze table at a campus event. Post a story series with the sign-up QR and tag three friends who stopped by.',reqs:['Three or more story frames','Show the sign-up QR','Tag @flybreeze'],tags:['#BreezeCampus','#BreezeAmbassador']},
+ {id:'c6',title:'Finals week send-off',plat:['ig','tt','x'],fmt:'Any',pts:1000,due:2,scene:'gate',brief:'Post your going-home-for-break moment, on any platform, with your ambassador code in the caption.',reqs:['Include your ambassador code','Any platform counts','Add #BreezeAmbassador'],tags:['#BreezeCampus','#BreezeAmbassador']},
+ {id:'c7',title:'Welcome aboard intro',plat:['ig'],fmt:'Post',pts:500,due:-84,scene:'campus',brief:'Introduce yourself as your campus Breeze ambassador.',reqs:['Photo of you on campus','Your ambassador code'],tags:['#BreezeAmbassador']},
+ {id:'c8',title:'Fall break flight vlog',plat:['tt'],fmt:'TikTok',pts:1800,due:-45,scene:'window',brief:'Vlog your fall break trip from curb to destination.',reqs:['30 to 60 seconds','Show the boarding moment'],tags:['#FlyBreeze','#BreezeAmbassador']},
+ {id:'c9',title:'Halloween at the gate',plat:['ig'],fmt:'Post',pts:600,due:-38,scene:'gate',brief:'Costume plus airport. You know what to do.',reqs:['Costume in frame','Tag @flybreeze'],tags:['#BreezeBoo','#BreezeAmbassador']}];
+const CAPS={c1:['Golden hour over the Atlantic on the way to PVD. Window seat is non-negotiable','MCO to CHS and the sky did THAT','Landing into Tampa at sunset, still not over it','RDU to MSY with the best view in the house'],c2:['POV: your flight home is nonstop and you skip the 4 hour layover','How I get from campus to my couch in under 3 hours','Things that hit different: a nonstop home for break'],c3:['Spring break guide: 48 hours in Charleston, all nonstop from campus','Where to eat, stay and swim in Tampa (save this)'],c4:['Not me already planning a trip with @ my roommate','New route just dropped and I know exactly who is coming with me'],c5:['Breeze table at the Student Union today, come say hi','We gave away 60 sticker packs in an hour'],c6:['Finals are done and so am I. See you at break','Last exam to gate in 3 hours, code in bio'],c7:['Hi! I am your campus Breeze ambassador this year','Officially part of the Breeze campus crew'],c8:['Fall break vlog: dorm to beach in one nonstop','Come with me: 36 hours of fall break'],c9:['Pilot costume felt appropriate','Spooky season at gate 4']};
+
+function scene(kind,v){
+  let s=(v*9301+49297)%233280||1;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const id='s'+(++scene.n);
+  const skies=[['#ff8c5a','#ffd7a1'],['#2f78d0','#a9dbff'],['#3a2a6e','#ff8466'],['#1660b8','#ffe0b0'],['#0b3a7a','#79c3ff']];
+  const [a,b]=skies[v%skies.length];
+  const sky=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+  const clouds=(n,y0,y1)=>Array.from({length:n},()=>{const x=r()*400,y=y0+r()*(y1-y0),w=40+r()*90;return `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.28}" fill="#fff" opacity="${.35+r()*.4}"/>`}).join('');
+  let g='';
+  if(kind==='window'){
+    g=`${sky}<rect width="400" height="500" fill="#cfd6e1"/><rect x="0" y="0" width="400" height="500" fill="#000" opacity=".06"/><rect x="58" y="44" width="284" height="400" rx="132" fill="#b7c0ce"/><clipPath id="${id}c"><rect x="80" y="66" width="240" height="356" rx="112"/></clipPath><g clip-path="url(#${id}c)"><rect x="80" y="66" width="240" height="356" fill="url(#${id})"/><circle cx="${150+r()*100}" cy="${260+r()*60}" r="26" fill="#fff3c4" opacity=".9"/>${clouds(9,300,420)}<path d="M330 330L120 398 330 430z" fill="#eef2f7"/><path d="M330 352L170 398 330 410z" fill="#1a83dc"/></g><rect x="80" y="66" width="240" height="356" rx="112" fill="none" stroke="#9aa5b6" stroke-width="5"/><rect x="92" y="70" width="216" height="${40+r()*50}" rx="40" fill="#e6eaf0" opacity=".95"/>`;
+  }else if(kind==='beach'){
+    g=`${sky}<rect width="400" height="500" fill="url(#${id})"/><circle cx="${120+r()*160}" cy="250" r="54" fill="#fff1c2"/>${clouds(4,60,180)}<rect y="275" width="400" height="120" fill="#1d8fd1"/>${Array.from({length:7},(_,i)=>`<rect x="${r()*300}" y="${290+i*14}" width="${60+r()*80}" height="3" rx="2" fill="#fff" opacity=".45"/>`).join('')}<path d="M0 380Q200 350 400 372V500H0z" fill="#f3d7a2"/><path d="M0 420Q200 395 400 410V500H0z" fill="#e9c582"/><path d="M300 470Q312 380 282 300" stroke="#7a4b23" stroke-width="12" fill="none" stroke-linecap="round"/>${[[-60,-10],[-20,-35],[30,-30],[70,0],[-75,25]].map(([dx,dy])=>`<path d="M282 300q${dx/2} ${dy-20} ${dx} ${dy+10}q${-dx/3} -6 ${-dx} ${-dy-10}z" fill="#1f7a4d"/>`).join('')}`;
+  }else if(kind==='campus'){
+    g=`${sky}<rect width="400" height="500" fill="url(#${id})"/>${clouds(5,40,170)}<rect y="330" width="400" height="170" fill="#4caa5c"/><path d="M170 500L196 330h8L230 500z" fill="#e8dcc0"/><rect x="90" y="215" width="220" height="118" fill="#efe6d4"/><path d="M80 218h240L200 160z" fill="#ddd0b5"/><path d="M160 166a40 40 0 0 1 80 0z" fill="#9fb7c9"/>${Array.from({length:6},(_,i)=>`<rect x="${104+i*36}" y="228" width="14" height="100" fill="#fff"/>`).join('')}<rect x="84" y="326" width="232" height="10" fill="#cfc2a6"/>${[40,350,70,330].map((x,i)=>`<rect x="${x-4}" y="${300+i%2*20}" width="8" height="40" fill="#6b4a2b"/><circle cx="${x}" cy="${290+i%2*20}" r="${30+r()*12}" fill="${i%2?'#2f8a46':'#3b9c52'}"/>`).join('')}`;
+  }else if(kind==='skyline'){
+    g=`${sky}<rect width="400" height="500" fill="url(#${id})"/><circle cx="300" cy="140" r="30" fill="#fff2c9" opacity=".9"/><path d="M40 120L250 70" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M250 70l18-6-4 6 4 6z" fill="#fff"/>${Array.from({length:12},(_,i)=>{const h=90+r()*200,x=i*34-6,w=30+r()*12;return `<rect x="${x}" y="${500-h}" width="${w}" height="${h}" fill="${i%2?'#16274f':'#1d3366'}"/>`+Array.from({length:Math.floor(h/26)},(_,j)=>r()>.5?`<rect x="${x+8}" y="${510-h+j*26}" width="6" height="8" fill="#ffd77a" opacity=".8"/><rect x="${x+w-14}" y="${510-h+j*26}" width="6" height="8" fill="#ffd77a" opacity=".6"/>`:'').join('')}).join('')}`;
+  }else if(kind==='tail'){
+    g=`${sky}<rect width="400" height="500" fill="url(#${id})"/>${clouds(8,40,460)}<path d="M120 500L210 130h70L250 500z" fill="#0a2b6b"/><path d="M212 124h66l-6 26h-66z" fill="#0a2b6b"/><path d="M168 340Q230 250 268 160l-6 60Q220 320 178 380z" fill="#5ab6ff"/><path d="M0 470Q200 430 400 470V500H0z" fill="#f4f7fb"/>`;
+  }else{
+    g=`${sky}<rect width="400" height="500" fill="#1b2638"/><rect x="20" y="40" width="360" height="300" fill="url(#${id})"/>${clouds(4,60,200)}<path d="M40 250h250q30 0 40 12-10 10-40 10H70z" fill="#f4f7fb"/><path d="M150 258l-40 40h22l60-40z" fill="#dfe6ef"/><path d="M290 250l20-46h14l-10 46z" fill="#0a2b6b"/><rect x="20" y="300" width="360" height="40" fill="#5b6b80" opacity=".5"/>${[20,140,260].map(x=>`<rect x="${x}" y="40" width="6" height="300" fill="#2a3650"/>`).join('')}<rect x="0" y="340" width="400" height="160" fill="#2a3650"/>${Array.from({length:5},(_,i)=>`<rect x="${10+i*80}" y="390" width="64" height="44" rx="10" fill="#3d4f6e"/><rect x="${10+i*80}" y="372" width="64" height="26" rx="10" fill="#475c80"/>`).join('')}`;
+  }
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+scene.n=0;
+
+let S;
+function init(){
+  seed=7;
+  const unis=UNI.map(([id,name,short,city,code,h])=>({id,name,short,city,code,h}));
+  const amb=[];
+  Object.entries(ROSTER).forEach(([u,names])=>names.forEach(n=>{
+    const [f,l]=n.split(' ');const alt=FIXED[n]||ri(1800,17600);
+    amb.push({id:f.toLowerCase(),name:n,uni:u,handle:'@'+f.toLowerCase()+pick(['.flies','travels','.outbound','.jpg','onthego','_'+l.toLowerCase()]),fol:ri(900,21000),alt,month:n==='Maya Chen'?4180:ri(300,Math.min(5200,alt)),bal:n==='Maya Chen'?6920:Math.round(alt*.4),chg:ri(-3,3),h:ri(0,360),code:f.toUpperCase()+'-'+unis.find(x=>x.id===u).short.toUpperCase().replace(/\s/g,'')});
+  }));
+  amb.find(a=>a.id==='maya').fol=8400;amb.find(a=>a.id==='maya').chg=2;
+  amb.forEach(a=>{a.hist=a.id==='maya'?HIST.slice():mkHist(a.alt);a.month=a.hist[14]-a.hist[10]});
+  const ch=CH0.map(c=>({...c,due:daysFrom(c.due),status:c.due<0?'closed':'live',created:daysFrom(-20)}));
+  const posts=[];let pid=0;
+  const ageFor={c1:[2,24],c2:[3,30],c3:[0,5],c4:[4,20],c5:[1,14],c6:[0,1],c7:[72,100],c8:[42,64],c9:[34,46]};
+  const mk=(a,cid,status,plat)=>{
+    const c=ch.find(x=>x.id===cid);const p=plat||pick(c.plat);const [lo,hi]=ageFor[cid];
+    const date=new Date(Date.now()-(ri(lo,hi)*DAY+ri(1,20)*36e5));
+    const vid=p==='tt'||c.fmt==='Reel'||c.fmt==='Story';
+    const reach=Math.round(a.fol*(p==='tt'?.6+rnd()*4.5:p==='x'?.3+rnd()*1.2:.35+rnd()*1.3));
+    const likes=Math.round(reach*(c.fmt==='Story'?.01:.04+rnd()*.09));
+    const h=a.handle.slice(1);const rid=Math.random().toString(36).slice(2,11);
+    posts.push({id:'p'+(++pid),amb:a.id,ch:cid,plat:p,fmt:c.fmt==='Any'?(p==='tt'?'TikTok':p==='x'?'Post':'Reel'):c.fmt,cap:pick(CAPS[cid])+' '+c.tags.join(' '),date,reach,views:vid?Math.round(reach*(1.2+rnd()*.8)):0,likes,comments:Math.round(likes*(.03+rnd()*.07)),shares:Math.round(likes*(.02+rnd()*.12)),saves:Math.round(likes*(.03+rnd()*.14)),status,v:pid,bonus:0,feat:false,url:p==='ig'?'instagram.com/p/'+rid:p==='tt'?'tiktok.com/@'+h+'/video/74'+ri(1e8,9e8):'x.com/'+h+'/status/18'+ri(1e8,9e8),checks:{tag:true,hash:true,disc:true}});
+    return posts[posts.length-1];
+  };
+  amb.forEach(a=>{
+    if(a.id==='maya')return;
+    const pool=['c7','c8','c9','c4','c1','c2','c6','c3'];const n=ri(1,3);const used=new Set();
+    for(let i=0;i<n;i++){const c=pick(pool);if(used.has(c))continue;used.add(c);mk(a,c,'approved')}
+  });
+  const M=amb.find(a=>a.id==='maya');
+  mk(M,'c7','approved','ig');const vl=mk(M,'c8','approved','tt');vl.reach=48200;vl.views=91400;vl.likes=6120;vl.comments=310;vl.shares=880;vl.saves=640;vl.feat=true;
+  mk(M,'c9','approved','ig');mk(M,'c4','approved','x');
+  const pm=mk(M,'c5','pending','ig');pm.date=new Date(Date.now()-19*36e5);
+  [['sofia','c1'],['jacob','c2'],['caroline','c6'],['diego','c1'],['emma','c5']].forEach(([id,c],i)=>{const p=mk(amb.find(a=>a.id===id),c,'pending');p.date=new Date(Date.now()-(i*5+2)*36e5);if(i===3)p.checks.disc=false});
+  posts.sort((a,b)=>b.date-a.date);
+  const t=m=>new Date(Date.now()-m*6e4);
+  const chat={
+    ann:{name:'Announcements',kind:'ann',who:'all',msgs:[{f:'adm',x:'Finals week send-off is live: 1,000 BreezePoints for posting your going-home moment with your code. Closes Saturday.',t:t(2900)},{f:'adm',x:'New spring break carousel challenge just dropped, due mid-January. The best one gets reshared on @flybreeze.',t:t(360)}]},
+    all:{name:'All ambassadors',kind:'ch',who:'all',msgs:[{f:'sofia',x:'anyone else feel like their window seat reel is getting buried by the algorithm',t:t(1500)},{f:'caroline',x:'post between 6 and 8pm, mine doubled',t:t(1490)},{f:'jacob',x:'Provo crew is coming for that top campus spot',t:t(700)},{f:'adm',x:'Love the energy. Reminder: #BreezeAmbassador on every post so we can count it.',t:t(650)},{f:'diego',x:'is the table day kit shipping to UCF this week?',t:t(95)}]},
+    ucf:{name:'UCF crew',kind:'ch',who:'ucf',msgs:[{f:'diego',x:'Table day Thursday at the Student Union, who is in?',t:t(240)},{f:'aaliyah',x:'I can do 11 to 1',t:t(230)},{f:'maya',x:'I will bring the QR stand and the stickers',t:t(220)},{f:'ethan',x:'we need a few more sign-ups to pass USF this month',t:t(40)}]},
+    'dm-maya':{name:'Maya Chen',kind:'dm',who:'maya',msgs:[{f:'adm',x:'Maya, your fall break vlog was our top TikTok of October. Okay if we reshare it on the main account?',t:t(3000)},{f:'maya',x:'Yes, of course!',t:t(2980)},{f:'adm',x:'Amazing. Want to brainstorm your idea for the nonstop route challenge? Happy to look at a draft.',t:t(55)}]},
+    'dm-sofia':{name:'Sofia Alvarez',kind:'dm',who:'sofia',msgs:[{f:'sofia',x:'Hi! My spring break carousel draft is ready. Can I send it before I post?',t:t(400)},{f:'adm',x:'Please do, I will look tonight.',t:t(380)}]},
+    'dm-jacob':{name:'Jacob Allred',kind:'dm',who:'jacob',msgs:[{f:'jacob',x:'Could BYU host a table at the Provo airport event in January?',t:t(25)}]}
+  };
+  const read={amb:{ann:1,all:4,ucf:3,'dm-maya':2},adm:{ann:2,all:5,ucf:4,'dm-maya':3,'dm-sofia':2,'dm-jacob':0}};
+  S={unis,amb,ch,posts,chat,read,me:'maya',role:'amb',redeemed:[],
+    notes:{amb:[{x:'New challenge: Spring break, sorted. +1,200 BreezePoints',t:t(360),u:true},{x:'Jordan from Breeze sent you a message',t:t(55),u:true},{x:'Seriously nice: your Halloween at the gate post was approved. +600 BreezePoints',t:daysFrom(-36),u:false}],adm:[{x:'5 submissions waiting for review',t:t(120),u:true},{x:'Jacob Allred sent you a message',t:t(25),u:true}]},
+    lb:{tab:'ind',period:'season',scope:'all',sort:'total'},chF:'open',feed:{plat:'all',uni:'all',ch:'all',sort:'new'},mineF:'all',chan:{amb:'dm-maya',adm:'dm-jacob'},typing:null};
+}
+
+const ME=()=>S.amb.find(a=>a.id===S.me);
+const U=id=>S.unis.find(u=>u.id===id);
+const A=id=>S.amb.find(a=>a.id===id);
+const C=id=>S.ch.find(c=>c.id===id);
+const eng=p=>p.likes+p.comments+p.shares+p.saves;
+const er=p=>p.reach?eng(p)/p.reach:0;
+const emv=p=>p.reach*.012+eng(p)*.35;
+const pc=(v,d=1)=>(v*100).toFixed(d)+'%';
+const av=(a,c='')=>a==='adm'?`<span class="av adm ${c}">JR</span>`:`<span class="av ${c}" style="--h:${a.h}">${a.name.split(' ').map(w=>w[0]).join('')}</span>`;
+const chStatus=c=>{const m=S.posts.filter(p=>p.amb===S.me&&p.ch===c.id);if(m.some(p=>p.status==='approved'))return'done';if(m.some(p=>p.status==='pending'))return'pending';if(c.status==='closed')return'missed';return'open'};
+const ranked=(by='alt',scope='all')=>S.amb.filter(a=>scope==='all'||a.uni===scope).slice().sort((a,b)=>b[by]-a[by]);
+function campusStats(){return S.unis.map(u=>{const m=S.amb.filter(a=>a.uni===u.id);const ps=S.posts.filter(p=>p.status==='approved'&&A(p.amb).uni===u.id);const tot=m.reduce((s,a)=>s+a.alt,0);const reach=ps.reduce((s,p)=>s+p.reach,0);return{u,m,n:m.length,tot,month:m.reduce((s,a)=>s+a.month,0),avg:tot/m.length,posts:ps.length,reach,er:reach?ps.reduce((s,p)=>s+eng(p),0)/reach:0,top:m.slice().sort((a,b)=>b.alt-a.alt)[0],chg:(u.id.length*7)%5-2}})}
+
+function pass(c){
+  const st=chStatus(c);const d=Math.round((c.due-TODAY)/DAY);
+  const due=c.status==='closed'?'Closed '+md(c.due):d<=0?'Due today':d===1?'Due tomorrow':`Due ${md(c.due)}, ${d} days left`;
+  const pill={done:'<span class="pill ok">Completed</span>',pending:'<span class="pill warn">In review</span>',missed:'<span class="pill mute">Closed</span>',open:c.new?'<span class="pill bad">New</span>':''}[st];
+  return `<button class="pass" data-act="openCh" data-id="${c.id}"><div class="pm"><div class="pr"><span class="plat">${c.plat.map(pIco).join('')}</span><span>${esc(c.fmt)}</span>${pill}</div><h3>${esc(c.title)}</h3><div class="due ${d<=3&&st==='open'?'soon':''}">${due}</div></div><div class="stub"><b class="tnum">+${fmt(c.pts)}</b><span>BreezePoints</span></div></button>`;
+}
+function card(p,admin){
+  const a=A(p.amb),u=U(a.uni);
+  const st=p.status==='pending'?'<span class="pill warn">In review</span>':p.status==='rejected'?'<span class="pill bad">Not approved</span>':p.feat?'<span class="pill ok">Reshared</span>':'';
+  return `<button class="card" data-act="openPost" data-id="${p.id}"><div class="thumb">${scene(C(p.ch).scene,p.v)}<span class="pb">${pIco(p.plat)}</span>${st}<span class="fm">${esc(p.fmt)}</span></div><div class="cbody">${admin?`<div class="who2">${av(a,'s')}<div><b>${esc(a.name)}</b><small>${esc(u.short)}, ${ago(p.date)}</small></div></div>`:`<div class="who2"><div><b>${esc(C(p.ch).title)}</b><small>${ago(p.date)}</small></div></div>`}<p class="cap">${esc(p.cap)}</p><div class="stats"><span>${ico('eye',15)}${kf(p.views||p.reach)}</span><span>${ico('heart',15)}${kf(p.likes)}</span><span>${ico('comment',15)}${kf(p.comments)}</span><span class="er">${pc(er(p))}</span></div></div></button>`;
+}
+
+const V={};
+V.home=()=>{
+  const me=ME(),t=tierOf(me.alt),nx=TIERS[t+1],u=U(me.uni);
+  const all=ranked(),r=all.indexOf(me)+1,cr=ranked('alt',me.uni).indexOf(me)+1;
+  const prog=nx?(me.alt-TIERS[t].lo)/(nx.lo-TIERS[t].lo)*100:100;
+  const open=S.ch.filter(c=>chStatus(c)==='open').sort((a,b)=>a.due-b.due);
+  const cs=campusStats().sort((a,b)=>b.tot-a.tot);const myc=cs.findIndex(c=>c.u.id===me.uni)+1;
+  const act=[...S.posts.filter(p=>p.amb===me.id).map(p=>({t:p.date,x:p.status==='approved'?`${C(p.ch).title} approved`:p.status==='pending'?`${C(p.ch).title} submitted for review`:`${C(p.ch).title} was not approved`,v:p.status==='approved'?'+'+fmt(C(p.ch).pts+p.bonus)+' BP':'',i:p.plat})),...S.redeemed.map(x=>({t:x.t,x:'Redeemed '+x.n,v:'-'+fmt(x.c)+' BP',i:null}))].sort((a,b)=>b.t-a.t).slice(0,5);
+  return `<section class="panel hero"><div class="hl"><p class="lbl">1 ft for every BreezePoint you earn</p><p class="big tnum">${fmt(me.alt)}<span> ft</span></p><p><span class="tier">${TIERS[t].n}</span><span class="sample">${nx?fmt(nx.lo-me.alt)+' ft to '+nx.n+', about '+md(eta(me))+' at this pace':'Top tier reached'}</span></p><div class="meter" role="progressbar" aria-valuenow="${Math.round(prog)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to next tier"><i style="width:${prog}%"></i></div><dl class="mini"><div><dt>Last 4 weeks</dt><dd>+${fmt(me.month)}</dd></div><div><dt>Overall rank</dt><dd>#${r} <span class="${me.chg>=0?'up':'dn'}">${me.chg>=0?'▲':'▼'}${Math.abs(me.chg)}</span></dd></div><div><dt>Rank at ${esc(u.short)}</dt><dd>#${cr} of ${ranked('alt',me.uni).length}</dd></div><div><dt>BreezePoints to spend</dt><dd>${fmt(me.bal)}</dd></div></dl></div><div class="fig" id="altfig"><svg role="img" aria-label="Altitude over the season"></svg></div></section>
+  <div class="cols"><section><div class="ph"><h2>Open challenges</h2><a href="#challenges">See all ${open.length}</a></div><div class="passes">${open.slice(0,3).map(pass).join('')||'<div class="empty"><b>Nice. You are all caught up.</b>New challenges land here first.</div>'}</div></section>
+  <section class="panel"><div class="ph"><h2>${esc(u.short)} crew</h2><a href="#leaderboard">Campus rankings</a></div><p class="sample" style="margin:-6px 0 10px">${esc(u.short)} is #${myc} of ${cs.length} campuses this season.</p><div class="list">${ranked('alt',me.uni).map((a,i)=>`<div class="row ${a.id===me.id?'me':''}"><span class="v" style="width:22px">${i+1}</span>${av(a,'s')}<div class="grow"><div class="t">${esc(a.name)}${a.id===me.id?' (you)':''}</div><div class="s">${TIERS[tierOf(a.alt)].n}</div></div><span class="v">${fmt(a.alt)} ft</span></div>`).join('')}</div></section></div>
+  <section class="panel"><div class="ph"><h2>Recent activity</h2><a href="#my-posts">My posts</a></div><div class="list">${act.map(a=>`<div class="row">${a.i?pIco(a.i):ico('rewards',18)}<div class="grow"><div class="t">${esc(a.x)}</div><div class="s">${ago(a.t)}</div></div><span class="v">${a.v}</span></div>`).join('')}</div></section>`;
+};
+V.challenges=()=>{
+  const f=S.chF,cnt=k=>S.ch.filter(c=>k==='all'||chStatus(c)===k).length;
+  const list=S.ch.filter(c=>f==='all'||chStatus(c)===f).sort((a,b)=>f==='done'?b.due-a.due:a.due-b.due);
+  return `<div class="chips" role="tablist">${[['open','Open'],['pending','In review'],['done','Completed'],['all','All']].map(([k,n])=>`<button class="chip ${f===k?'on':''}" data-act="chF" data-k="${k}">${n} <span class="n">${cnt(k)}</span></button>`).join('')}</div>
+  <div class="pgrid">${list.map(pass).join('')||`<div class="empty"><b>Nothing here yet</b>${f==='pending'?'Submit a post to an open challenge and it waits here for review.':'Check the open challenges to start climbing.'}</div>`}</div>`;
+};
+function selId(){const L=S.lb,me=ME(),list=ranked(L.period==='season'?'alt':'month',L.scope==='mine'?me.uni:'all');return L.sel&&list.some(a=>a.id===L.sel)?L.sel:(S.role==='amb'&&list.includes(me)?me.id:list[0].id)}
+function raceHead(list){const a=A(selId()),r=list.indexOf(a)+1,wk=a.hist.slice(1).map((v,i)=>v-a.hist[i]),bw=Math.max(...wk);return `<section class="panel skyp"><div class="ph"><div class="who2">${av(a)}<div><b>${esc(a.name)}${a.id===S.me&&S.role==='amb'?' (you)':''}</b><small>#${r} ${S.lb.period==='season'?'this season':'over the last 4 weeks'}, ${esc(U(a.uni).short)}, ${TIERS[tierOf(a.alt)].n}</small></div></div><dl class="sel3"><div><dt>Altitude</dt><dd>${fmt(a.alt)} ft</dd></div><div><dt>Last 4 weeks</dt><dd>+${fmt(a.month)}</dd></div><div><dt>Best week</dt><dd>+${fmt(bw)}</dd></div></dl></div><div class="fig" id="racefig"><svg role="img" aria-label="Altitude over time for the leading ambassadors"></svg></div><p class="sample">Tap a face on the chart or a row on the board to follow that climb.</p></section>`}
+V.leaderboard=()=>{
+  const L=S.lb,me=ME();
+  const seg=(k,opts)=>`<div class="seg">${opts.map(([v,n])=>`<button class="${L[k]===v?'on':''}" data-act="lb" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
+  let body;
+  if(L.tab==='ind'){
+    const by=L.period==='season'?'alt':'month';const list=ranked(by,L.scope==='mine'?me.uni:'all');const sid=selId();
+    body=`${raceHead(list)}<div class="board"><div class="bh"><span>Rank</span><span>Ambassador</span><span class="h3">Campus</span><span class="r">${L.period==='season'?'Altitude':'4 weeks'}</span><span class="h4">Status</span><span class="r">Move</span></div>${list.map((a,i)=>{const u=U(a.uni),t=tierOf(a.alt);return `<div class="br ${a.id===me.id?'you':''} ${a.id===sid?'picked':''}" data-act="lbSel" data-id="${a.id}" role="button" tabindex="0"><span class="rk ${['g','s2','b'][i]||''}">${i+1}</span><span class="nm">${av(a,'s')}<span>${esc(a.name)}${a.id===me.id?' (you)':''}<small>${esc(a.handle)}</small></span></span><span class="h3"><span class="code">${u.code}</span>${esc(u.short)}</span><span class="al">${fmt(a[by])}</span><span class="st st${t} h4">${TIERS[t].n}</span><span class="ch ${a.chg>0?'up':a.chg<0?'dn':'s'}">${a.chg>0?'▲'+a.chg:a.chg<0?'▼'+(-a.chg):'–'}</span></div>`}).join('')}</div>`;
+  }else{
+    const cs=campusStats().sort((a,b)=>L.sort==='avg'?b.avg-a.avg:b.tot-a.tot);
+    body=`<div class="prize"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#1f74df" stroke-width="1.6" aria-hidden="true"><path d="${IC.star}" fill="#1f74df22"/></svg><div class="grow"><b>Semester Cup: ${esc(cs[0].u.short)} leads</b><p>The top campus on April 30 flies its whole crew nonstop to any Breeze destination. Seriously. ${esc(cs[1].u.short)} is ${fmt(L.sort==='avg'?cs[0].avg-cs[1].avg:cs[0].tot-cs[1].tot)} ft behind.</p></div>${seg('sort',[['total','Total altitude'],['avg','Per ambassador']])}</div>
+    <section class="panel skyp"><div class="ph"><h2>${L.sort==='avg'?'Altitude per ambassador':'Total campus altitude'}</h2><span class="sample">Higher balloon, higher rank</span></div><div class="fig" id="balfig"><svg role="img" aria-label="Campuses drawn as balloons at their altitude"></svg></div></section><div class="board"><div class="bh"><span>Rank</span><span>Campus</span><span class="h3">Top ambassador</span><span class="r">${L.sort==='avg'?'Per ambassador':'Total'}</span><span class="h4 r">Crew, posts</span><span class="r">Move</span></div>${cs.map((c,i)=>`<div class="br ${c.u.id===me.uni&&S.role==='amb'?'you':''}"><span class="rk ${['g','s2','b'][i]||''}">${i+1}</span><span class="nm"><span class="code">${c.u.code}</span><span>${esc(c.u.short)}<small>${esc(c.u.city)}</small></span></span><span class="h3">${esc(c.top.name)}</span><span class="al">${fmt(L.sort==='avg'?c.avg:c.tot)}</span><span class="h4 r">${c.n} crew, ${c.posts} posts</span><span class="ch ${c.chg>0?'up':c.chg<0?'dn':''}">${c.chg>0?'▲'+c.chg:c.chg<0?'▼'+(-c.chg):'–'}</span></div>`).join('')}</div>`;
+  }
+  return `<div class="fbar">${seg('tab',[['ind','Ambassadors'],['uni','Campuses']])}${L.tab==='ind'?seg('period',[['season','Season'],['month','Last 4 weeks']])+(S.role==='amb'?seg('scope',[['all','All campuses'],['mine',U(me.uni).short+' only']]):''):''}</div>${body}<p class="sample">Altitude is every BreezePoint earned this season, one foot per point. Spending BreezePoints never lowers it.</p>`;
+};
+
+function chatView(role){
+  const meId=role==='amb'?S.me:'adm';
+  const ids=Object.keys(S.chat).filter(k=>{const c=S.chat[k];return role==='adm'||c.who==='all'||c.who===ME().uni||c.who===S.me});
+  if(!ids.includes(S.chan[role]))S.chan[role]=ids[0];
+  const cur=S.chan[role],c=S.chat[cur];S.read[role][cur]=c.msgs.length;
+  const title=k=>{const x=S.chat[k];return x.kind==='dm'?(role==='amb'?'Jordan Reyes':x.name):x.name};
+  const btn=k=>{const x=S.chat[k],last=x.msgs[x.msgs.length-1],un=x.msgs.slice(S.read[role][k]||0).filter(m=>m.f!==meId).length;const a=x.kind==='dm'?(role==='amb'?av('adm'):av(A(x.who))):`<span class="hash">${x.kind==='ann'?ico('bell',18):'#'}</span>`;return `<button class="cb ${k===cur?'on':''}" data-act="chan" data-id="${k}">${a}<span class="grow"><span class="t">${esc(title(k))}</span><span class="s">${last?esc((last.f==='adm'?'Jordan':A(last.f).name.split(' ')[0])+': '+last.x):''}</span></span>${un?`<span class="u">${un}</span>`:''}</button>`};
+  const grp=ids.filter(k=>S.chat[k].kind!=='dm'),dms=ids.filter(k=>S.chat[k].kind==='dm');
+  const sub=c.kind==='ann'?'Breeze team updates for every ambassador':c.kind==='dm'?(role==='amb'?'Campus Program Lead, Breeze Airways':esc(A(c.who).handle)+', '+esc(U(A(c.who).uni).short)):(c.who==='all'?S.amb.length+' ambassadors and the Breeze team':S.amb.filter(a=>a.uni===c.who).length+' ambassadors and the Breeze team');
+  const canPost=!(c.kind==='ann'&&role==='amb');
+  return `<section class="panel chat"><div class="chl"><h3>Channels</h3>${grp.map(btn).join('')}<h3>Direct messages</h3>${dms.map(btn).join('')}</div><div class="chm"><div class="chh">${c.kind==='dm'?(role==='amb'?av('adm'):av(A(c.who))):`<span class="hash">${c.kind==='ann'?ico('bell',18):'#'}</span>`}<div><b>${esc(title(cur))}</b><small>${sub}</small></div></div><div class="msgs" id="msgs">${c.msgs.map(m=>{const who=m.f==='adm'?'Jordan Reyes':A(m.f).name;return `<div class="msg ${m.f===meId?'mine':''} ${c.kind==='ann'?'ann':''}">${m.f==='adm'?av('adm','s'):av(A(m.f),'s')}<div class="bb"><div class="who">${esc(m.f===meId?'You':who)}<span>${when(m.t)}</span></div>${esc(m.x)}</div></div>`}).join('')}</div><div class="typing" id="typing">${S.typing&&S.typing.ch===cur?esc(S.typing.n)+' is typing…':''}</div>${canPost?`<form class="cin" data-form="chat"><input id="chatin" autocomplete="off" placeholder="${c.kind==='ann'?'Write an announcement for every ambassador':'Message '+esc(title(cur))}" aria-label="Message"><button class="btn" type="submit">${ico('send',18)}<span>${c.kind==='ann'?'Announce':'Send'}</span></button></form>`:'<div class="ro">Only the Breeze team posts here. Reply in a DM or your campus channel.</div>'}</div></section>`;
+}
+V.messages=()=>chatView('amb');V.inbox=()=>chatView('adm');
+
+const STORE=[{id:'r1',n:'Round-trip flight voucher',d:'One round trip on any Breeze nonstop, for you or a friend.',c:25000,k:'tail'},{id:'r2',n:'Seat upgrade',d:'Move up to extra legroom on your next Breeze flight.',c:6000,k:'window'},{id:'r3',n:'Free checked bag',d:'One checked bag on a flight booked this semester.',c:2500,k:'gate'},{id:'r4',n:'Breeze crew hoodie',d:'Heavyweight navy hoodie, ambassador-only design.',c:3000,k:'campus'},{id:'r5',n:'Crew backpack',d:'Carry-on sized, fits under the seat in front of you. Seriously.',c:4000,k:'skyline'},{id:'r6',n:'Day with the brand team',d:'Shadow the Breeze marketing team for a day. Travel included.',c:12000,k:'beach'}];
+V.rewards=()=>{
+  const me=ME(),t=tierOf(me.alt);
+  return `<section class="bal"><div><p style="margin:0;color:var(--sky);font-weight:700;font-family:Poppins,sans-serif">Your BreezePoints balance</p><p class="big tnum">${fmt(me.bal)}<span> BreezePoints</span></p><p>Real BreezePoints, synced to your Breezy Rewards account. Use them on any Breeze flight or in the crew store below. Spending them never lowers your altitude, tier or rank: altitude counts every point you have earned.</p></div><div><span class="tier" style="font-size:15px;padding:8px 16px">${TIERS[t].n} tier</span></div></section>
+  <section><div class="ph"><h2>Your altitude, layer by layer</h2><span class="sample">Perks unlock the moment you climb into a new layer</span></div><div class="sky">${TIERS.map((x,i)=>({x,i})).reverse().map(({x,i})=>{const st=i===t?'cur':i<t?'got':'lock',f=i===t?Math.min(1,(me.alt-x.lo)/(x.hi-x.lo)):0;return `<div class="layer l${i} ${st}"><div class="lh"><b>${x.n}</b><span>${fmt(x.lo)} ft${i===4?' and up':''}</span><em>${st==='got'?'Unlocked':st==='cur'?'You are here':fmt(x.lo-me.alt)+' ft to go'}</em></div><ul>${x.perks.map(p=>`<li>${st==='lock'?ico('lock',15):ico('check',15)}${esc(p)}</li>`).join('')}</ul>${st==='cur'?`<div class="youmk" style="bottom:calc(${f.toFixed(3)} * (100% - 52px) + 10px)"><svg width="44" height="22" viewBox="-22 -11 44 22" aria-hidden="true" style="transform:rotate(-12deg)"><path d="M-16-2.6h26q8 0 9 2.6-1 2.6-9 2.6h-26z M2-2.5l-7-13h-5l4 13zM2 2.5l-7 13h-5l4-13zM-12-2.5l-4-7h-3l2 7zM-12 2.5l-4 7h-3l2-7z" fill="var(--navy)"/></svg><span>${av(me,'s')}${fmt(me.alt)} ft</span></div>`:''}</div>`}).join('')}</div></section>
+  <section><div class="ph"><h2>Crew store</h2><span class="sample">Or spend BreezePoints on any Breeze flight. Sample items and prices</span></div><div class="store">${STORE.map(r=>`<div class="item"><div class="art">${scene(r.k,r.c%7)}</div><div class="ib2"><h3>${r.n}</h3><p>${r.d}</p><div class="ft2"><span class="cost">${fmt(r.c)} BP</span><button class="btn sm" data-act="redeem" data-id="${r.id}" ${me.bal<r.c?'disabled':''}>${me.bal<r.c?fmt(r.c-me.bal)+' to go':'Redeem'}</button></div></div></div>`).join('')}</div></section>
+  ${S.redeemed.length?`<section class="panel"><h2>Your redemptions</h2><div class="list" style="margin-top:8px">${S.redeemed.map(x=>`<div class="row">${ico('rewards',18)}<div class="grow"><div class="t">${esc(x.n)}</div><div class="s">${ago(x.t)}, voucher emailed to your school address</div></div><span class="pill ok">Confirmed</span></div>`).join('')}</div></section>`:''}`;
+};
+V['my-posts']=()=>{
+  const mine=S.posts.filter(p=>p.amb===S.me),ok=mine.filter(p=>p.status==='approved');
+  const reach=ok.reduce((s,p)=>s+p.reach,0),en=ok.reduce((s,p)=>s+eng(p),0);
+  const list=mine.filter(p=>S.mineF==='all'||p.status===S.mineF);
+  return `<dl class="figs"><div><dt>Posts counted</dt><dd>${ok.length}</dd></div><div><dt>People reached</dt><dd>${kf(reach)}</dd></div><div><dt>Engagements</dt><dd>${kf(en)}</dd></div><div><dt>Engagement rate</dt><dd>${pc(reach?en/reach:0)}</dd><div class="d">Crew average ${pc(crewER())}</div></div></dl>
+  <div class="chips">${[['all','All'],['approved','Approved'],['pending','In review']].map(([k,n])=>`<button class="chip ${S.mineF===k?'on':''}" data-act="mineF" data-k="${k}">${n}</button>`).join('')}</div>
+  <div class="fgrid">${list.map(p=>card(p,false)).join('')||'<div class="empty"><b>No posts here</b>Submit to a challenge and your post shows up with live metrics.</div>'}</div><p class="sample">Metrics sync from the connected accounts. All numbers are sample data.</p>`;
+};
+const crewER=()=>{const ok=S.posts.filter(p=>p.status==='approved');return ok.reduce((s,p)=>s+eng(p),0)/ok.reduce((s,p)=>s+p.reach,0)};
+
+V.overview=()=>{
+  const ok=S.posts.filter(p=>p.status==='approved'),reach=ok.reduce((s,p)=>s+p.reach,0),en=ok.reduce((s,p)=>s+eng(p),0);
+  const wk=weekly(),l4=wk.slice(-4).reduce((s,w)=>s+w.r,0),p4=wk.slice(-8,-4).reduce((s,w)=>s+w.r,0);
+  const active=new Set(S.posts.filter(p=>Date.now()-p.date<30*DAY).map(p=>p.amb)).size;
+  const pend=S.posts.filter(p=>p.status==='pending').length;
+  const byP=['ig','tt','x'].map(k=>{const ps=ok.filter(p=>p.plat===k);return{k,n:ps.length,r:ps.reduce((s,p)=>s+p.reach,0)}});const mx=Math.max(...byP.map(b=>b.r));
+  const byC=S.ch.map(c=>{const ps=ok.filter(p=>p.ch===c.id);const r=ps.reduce((s,p)=>s+p.reach,0);return{c,n:ps.length,r,e:r?ps.reduce((s,p)=>s+eng(p),0)/r:0}}).filter(x=>x.n).sort((a,b)=>b.r-a.r);
+  const cs=campusStats().sort((a,b)=>b.reach-a.reach),cm=cs[0].reach;
+  const top=ok.filter(p=>Date.now()-p.date<14*DAY).sort((a,b)=>eng(b)-eng(a)).slice(0,4);
+  return `<section><h2 class="ttl">Ambassador posts reached ${kf(reach)} people this season</h2><p class="lead">${S.amb.length} ambassadors at ${S.unis.length} campuses have posted ${ok.length} times. Reach over the last four weeks is ${l4>=p4?'up':'down'} ${pc(Math.abs(l4/p4-1),0)} on the four weeks before.</p></section>
+  <dl class="figs"><div><dt>Active ambassadors</dt><dd>${active}/${S.amb.length}</dd><div class="d">Posted in the last 30 days</div></div><div><dt>Posts this season</dt><dd>${ok.length}</dd><div class="d">${pend} waiting for review</div></div><div><dt>Reach</dt><dd>${kf(reach)}</dd><div class="d">${kf(l4)} in the last 4 weeks</div></div><div><dt>Engagement rate</dt><dd>${pc(en/reach)}</dd><div class="d">${kf(en)} engagements</div></div><div><dt>Est. media value</dt><dd>$${kf(ok.reduce((s,p)=>s+emv(p),0))}</dd><div class="d">Sample valuation model</div></div></dl>
+  <div class="cols"><section class="panel"><div class="ph"><h2>Weekly reach</h2><span class="sample">Approved posts, by week posted</span></div><div class="fig" id="reachfig" style="min-height:300px"><svg role="img" aria-label="Weekly reach chart"></svg></div></section>
+  <section class="panel"><div class="ph"><h2>Reach by platform</h2></div>${byP.map(b=>`<div class="hb"><span class="nm">${pIco(b.k)}${PL[b.k].n}</span><span class="bar"><i style="width:${b.r/mx*100}%"></i></span><span class="v">${kf(b.r)}</span></div>`).join('')}<div class="ph" style="margin:20px 0 6px"><h2>Reach by campus</h2><a href="#campuses">All campuses</a></div>${cs.slice(0,5).map(c=>`<div class="hb"><span class="nm">${esc(c.u.short)}</span><span class="bar"><i style="width:${c.reach/cm*100}%"></i></span><span class="v">${kf(c.reach)}</span></div>`).join('')}</section></div>
+  <div class="cols"><section class="panel"><div class="ph"><h2>Challenge performance</h2><a href="#manage">Manage challenges</a></div><div class="tw"><table><thead><tr><th>Challenge</th><th class="n">Posts</th><th class="n">Reach</th><th class="n">Eng. rate</th></tr></thead><tbody>${byC.map(x=>`<tr><td><span class="plat">${x.c.plat.map(pIco).join('')}</span> ${esc(x.c.title)}</td><td class="n">${x.n}</td><td class="n">${kf(x.r)}</td><td class="n">${pc(x.e)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="panel"><div class="ph"><h2>Top posts, last two weeks</h2><a href="#social">Social feed</a></div><div class="fgrid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">${top.map(p=>card(p,true)).join('')}</div></section></div>
+  ${pend?`<section class="prize"><div class="grow"><b>${pend} submissions are waiting for review</b><p>Approving a post sends BreezePoints to the ambassador\'s Breezy Rewards account right away.</p></div><a class="btn" href="#review">Open review queue</a></section>`:''}`;
+};
+function weekly(){const w=Array.from({length:15},(_,i)=>({i,r:0,n:0,cs:{}}));S.posts.filter(p=>p.status==='approved').forEach(p=>{const k=14-Math.floor((Date.now()-p.date)/(7*DAY));if(k>=0&&k<15){w[k].r+=p.reach;w[k].n++;w[k].cs[p.ch]=(w[k].cs[p.ch]||0)+p.reach}});return w}
+
+V.social=()=>{
+  const F=S.feed;
+  let ps=S.posts.filter(p=>p.status!=='rejected'&&(F.plat==='all'||p.plat===F.plat)&&(F.uni==='all'||A(p.amb).uni===F.uni)&&(F.ch==='all'||p.ch===F.ch));
+  ps.sort(F.sort==='eng'?(a,b)=>er(b)-er(a):F.sort==='reach'?(a,b)=>b.reach-a.reach:(a,b)=>b.date-a.date);
+  const reach=ps.reduce((s,p)=>s+p.reach,0),en=ps.reduce((s,p)=>s+eng(p),0);
+  return `<div class="fbar"><div class="chips">${[['all','All platforms'],['ig','Instagram'],['tt','TikTok'],['x','X']].map(([k,n])=>`<button class="chip ${F.plat===k?'on':''}" data-act="feed" data-k="plat" data-v="${k}">${k!=='all'?pIco(k):''}${n}</button>`).join('')}</div>
+  <select class="sel" data-feed="uni" aria-label="Campus"><option value="all">All campuses</option>${S.unis.map(u=>`<option value="${u.id}" ${F.uni===u.id?'selected':''}>${esc(u.short)}</option>`).join('')}</select>
+  <select class="sel" data-feed="ch" aria-label="Challenge"><option value="all">All challenges</option>${S.ch.map(c=>`<option value="${c.id}" ${F.ch===c.id?'selected':''}>${esc(c.title)}</option>`).join('')}</select>
+  <select class="sel" data-feed="sort" aria-label="Sort"><option value="new" ${F.sort==='new'?'selected':''}>Newest</option><option value="eng" ${F.sort==='eng'?'selected':''}>Engagement rate</option><option value="reach" ${F.sort==='reach'?'selected':''}>Reach</option></select></div>
+  <dl class="figs"><div><dt>Posts</dt><dd>${ps.length}</dd></div><div><dt>Reach</dt><dd>${kf(reach)}</dd></div><div><dt>Engagements</dt><dd>${kf(en)}</dd></div><div><dt>Engagement rate</dt><dd>${pc(reach?en/reach:0)}</dd></div></dl>
+  <div class="fgrid">${ps.map(p=>card(p,true)).join('')||'<div class="empty"><b>No posts match these filters</b>Try another campus or challenge.</div>'}</div><p class="sample">Posts are matched by #BreezeAmbassador, @flybreeze tags and challenge hashtags across connected accounts. Sample data.</p>`;
+};
+V.review=()=>{
+  const ps=S.posts.filter(p=>p.status==='pending').sort((a,b)=>a.date-b.date);
+  return `<section class="panel"><div class="ph"><h2>${ps.length} waiting, oldest first</h2><span class="sample">Checks run automatically when a post is submitted</span></div>${ps.length?ps.map(p=>{const a=A(p.amb),c=C(p.ch);return `<div class="rq"><div class="thumb" data-act="openPost" data-id="${p.id}" role="button" tabindex="0" aria-label="Open post">${scene(c.scene,p.v)}<span class="pb">${pIco(p.plat)}</span></div><div><div class="who2">${av(a,'s')}<div><b>${esc(a.name)}</b><small>${esc(U(a.uni).short)}, submitted ${ago(p.date)}</small></div></div><p style="margin-top:8px;font-weight:700">${esc(c.title)} <span class="pill">+${fmt(c.pts)} BreezePoints</span></p><p class="cap" style="margin-top:4px">${esc(p.cap)}</p><p class="url">${esc(p.url)}</p><div class="checks">${[['tag','Tags @flybreeze'],['hash','Challenge hashtag'],['disc','#BreezeAmbassador disclosure']].map(([k,n])=>`<span class="${p.checks[k]?'y':'n'}">${ico(p.checks[k]?'check':'x',16)} ${n}</span>`).join('')}</div></div><div class="ra"><label class="fld" style="font-size:13px">Bonus<select class="sel" id="bon-${p.id}"><option value="0">No bonus</option><option value="100">+100 BP</option><option value="250">+250 BP</option><option value="500">+500 BP, standout</option></select></label><button class="btn ok sm" data-act="approve" data-id="${p.id}">${ico('check',16)} Approve</button><button class="btn bad sm" data-act="reject" data-id="${p.id}">Reject</button></div></div>`}).join(''):'<div class="empty"><b>Nice and clear</b>New submissions from ambassadors land here.</div>'}</section>`;
+};
+V.manage=()=>{
+  return `<div class="fbar"><h2 style="flex:1">${S.ch.filter(c=>c.status==='live').length} live challenges</h2><button class="btn" data-act="newCh">${ico('plus',18)} New challenge</button></div>
+  <section class="panel"><div class="tw"><table class="stack"><thead><tr><th>Challenge</th><th>Platforms</th><th>Status</th><th>Closes</th><th class="n">Reward</th><th class="n">Submitted</th><th class="n">Reach</th></tr></thead><tbody>${S.ch.slice().sort((a,b)=>b.due-a.due).map(c=>{const ps=S.posts.filter(p=>p.ch===c.id);return `<tr class="cl" data-act="openCh" data-id="${c.id}"><td><b>${esc(c.title)}</b><br><span class="sample">${esc(c.fmt)}</span></td><td><span class="plat">${c.plat.map(pIco).join('')}</span></td><td>${c.status==='live'?'<span class="pill ok">Live</span>':'<span class="pill mute">Closed</span>'}${c.new?' <span class="pill bad">New</span>':''}</td><td class="nw">${md(c.due)}</td><td class="n">+${fmt(c.pts)} BP</td><td class="n">${ps.length} of ${S.amb.length}</td><td class="n">${kf(ps.filter(p=>p.status==='approved').reduce((s,p)=>s+p.reach,0))}</td></tr>`}).join('')}</tbody></table></div></section>`;
+};
+V.campuses=()=>{
+  const cs=campusStats().sort((a,b)=>b.tot-a.tot);
+  return `<section class="panel"><div class="tw"><table class="stack"><thead><tr><th>Campus</th><th class="n">Crew</th><th class="n">Total altitude</th><th class="n">Per ambassador</th><th class="n">Posts</th><th class="n">Reach</th><th class="n">Eng. rate</th><th>Top ambassador</th></tr></thead><tbody>${cs.map(c=>`<tr class="cl" data-act="campus" data-id="${c.u.id}"><td><b>${esc(c.u.short)}</b><br><span class="sample">${esc(c.u.city)}, ${c.u.code}</span></td><td class="n">${c.n}</td><td class="n">${fmt(c.tot)}</td><td class="n">${fmt(c.avg)}</td><td class="n">${c.posts}</td><td class="n">${kf(c.reach)}</td><td class="n">${pc(c.er)}</td><td>${esc(c.top.name)}</td></tr>`).join('')}</tbody></table></div></section><p class="sample">Select a campus to see its roster.</p>`;
+};
+
+const NAV={amb:[['home','Altitude','altitude'],['challenges','Challenges','challenges'],['leaderboard','Leaderboard','leaderboard'],['messages','Messages','messages'],['rewards','Rewards','rewards'],['my-posts','My posts','posts']],adm:[['overview','Overview','overview'],['social','Social','social'],['review','Review','review'],['manage','Challenges','manage'],['campuses','Campuses','campuses'],['leaderboard','Leaderboard','leaderboard'],['inbox','Messages','messages']]};
+const TITLES={home:['Your altitude','Nice, new and nonstop.'],challenges:['Challenges','Post something nice.'],leaderboard:['Leaderboard','Who is flying highest?'],messages:['Messages','Nice to hear from you.'],rewards:['Rewards','Your BreezePoints, your next nonstop.'],'my-posts':['My posts','Nice work, out in the wild.'],overview:['Program overview','Nice people, posting about nice places.'],social:['Social feed','Every ambassador post, all in one place.'],review:['Review queue','Approve the nice ones.'],manage:['Challenges','Build the next nice idea.'],campuses:['Campuses','Nice crews, coast to coast.'],inbox:['Messages','Your ambassadors, nonstop.']};
+const CLOUDS=`<svg class="clouds" viewBox="0 0 420 120" aria-hidden="true"><g fill="var(--b2)"><path d="M250 96h150a22 22 0 0 0-12-40 34 34 0 0 0-62-14 26 26 0 0 0-46 12 22 22 0 0 0-30 42z" opacity=".9"/><path d="M40 104h96a16 16 0 0 0-10-29 24 24 0 0 0-44-9 18 18 0 0 0-30 10 15 15 0 0 0-12 28z" opacity=".7"/></g><path d="M118 70C170 52 222 40 286 30" fill="none" stroke="var(--b3)" stroke-width="3" stroke-linecap="round"/><g transform="translate(298 26) rotate(-9)"><path d="M-16-2.6h26q8 0 9 2.6-1 2.6-9 2.6h-26z M2-2.5l-7-13h-5l4 13zM2 2.5l-7 13h-5l4-13zM-12-2.5l-4-7h-3l2 7zM-12 2.5l-4 7h-3l2-7z" fill="var(--sky)"/></g></svg>`;
+const SOC=[['Instagram','https://www.instagram.com/breezeairways/','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/>'],['TikTok','https://www.tiktok.com/@breezeairways','<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.6 3 2.6 5 5.5 5.3"/>'],['X','https://x.com/BreezeAirways','<path d="M4 4l16 16M20 4L4 20"/>']];
+function footer(role){
+  const quick=NAV[role].map(([k,n])=>`<a href="#${k}">${n}</a>`).join('');
+  const prog=role==='amb'?[['rewards','How altitude works'],['rewards','Tiers and perks'],['leaderboard','Semester Cup'],['challenges','Open challenges']]:[['manage','Build a challenge'],['review','Review submissions'],['campuses','Campus rosters'],['inbox','Announcements']];
+  return `<div class="fin"><div class="fl"><a class="brand" href="#"><span class="wm">Breeze<svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 9.5l5 4.5L20 2" fill="none" stroke="#1f74df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cc">Campus Crew</span></a><p class="fh">${role==='amb'?'Never miss a challenge.':'Never miss a standout post.'}</p><p class="fs">${role==='amb'?'Get a text the moment a new challenge drops, so you can post first.':'Get a text when a post takes off, so the social team can reshare it fast.'}</p><button class="btn" data-act="texts">Turn on texts</button><div class="soc">${SOC.map(([n,u,p])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="Breeze on ${n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></a>`).join('')}</div><p class="fc">Prototype for discussion. Not an official Breeze Airways tool.</p></div><nav class="fcols" aria-label="Sitemap"><div><h5>The program</h5>${prog.map(([k,n])=>`<a href="#${k}">${n}</a>`).join('')}</div><div><h5>${role==='amb'?'For ambassadors':'For the Breeze team'}</h5>${quick}</div><div><h5>Good to know</h5><a href="https://www.flybreeze.com/breezy-rewards/breezepoints" target="_blank" rel="noopener">About BreezePoints</a><a href="https://www.flybreeze.com/breezy-rewards" target="_blank" rel="noopener">Breezy Rewards</a><a href="https://www.flybreeze.com/about-us/the-breeze-difference" target="_blank" rel="noopener">The Breeze difference</a><a href="https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers" target="_blank" rel="noopener">Disclosure rules for creators</a></div></nav></div>`;
+}
+const ros=[];
+function unreadCh(role){return Object.keys(S.chat).filter(k=>{const c=S.chat[k];return role==='adm'||c.who==='all'||c.who===ME().uni||c.who===S.me}).reduce((s,k)=>s+S.chat[k].msgs.slice(S.read[role][k]||0).filter(m=>m.f!==(role==='amb'?S.me:'adm')).length,0)}
+function route(){
+  let h=location.hash.slice(1);
+  if(!h)h=S.role==='amb'?'home':'overview';
+  if(!NAV[S.role].some(n=>n[0]===h)){const other=S.role==='amb'?'adm':'amb';if(NAV[other].some(n=>n[0]===h))S.role=other;else h=S.role==='amb'?'home':'overview'}
+  return h;
+}
+function render(keepScroll){
+  const h=route(),role=S.role,me=ME();
+  const ct={messages:unreadCh('amb'),inbox:unreadCh('adm'),review:S.posts.filter(p=>p.status==='pending').length,challenges:S.ch.filter(c=>chStatus(c)==='open'&&c.new).length};
+  $('#nav').innerHTML=NAV[role].map(([k,n,i])=>`<a href="#${k}" class="${k===h?'on':''}" ${k===h?'aria-current="page"':''}>${ico(i)}${n}${ct[k]?`<span class="ct">${ct[k]}</span>`:''}</a>`).join('');
+  const nu=S.notes[role].filter(n=>n.u).length;const[t,sub]=TITLES[h];
+  $('#top').innerHTML=`<h1>${t}</h1><p class="sub">${h==='home'&&role==='amb'?'Seriously nice climb, '+esc(me.name.split(' ')[0])+'.':sub}</p>${CLOUDS}`;
+  $('#tools').innerHTML=`<div style="position:relative"><button class="ib" data-act="bell" aria-label="Notifications">${ico('bell')}${nu?`<span class="dot">${nu}</span>`:''}</button><div class="pop" id="pop"><div class="ph" style="margin:6px 0 0"><h2 style="font-size:15px">Notifications</h2><button class="lnk" data-act="markRead">Mark all read</button></div><div class="list">${S.notes[role].slice(0,6).map(n=>`<div class="row"><div class="grow"><div class="t" style="font-weight:${n.u?700:500}">${esc(n.x)}</div><div class="s">${ago(n.t)}</div></div>${n.u?'<span class="ct" style="width:8px;height:8px;border-radius:4px;background:var(--coral)"></span>':''}</div>`).join('')}</div></div></div><div style="position:relative"><button class="usr" data-act="umenu" aria-haspopup="menu" aria-label="Account menu">${role==='amb'?av(me):av('adm')}<div>${role==='amb'?esc(me.name):'Jordan Reyes'}<small>${role==='amb'?esc(U(me.uni).short)+' ambassador':'Campus Program Lead'}</small></div><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pop um" id="um" role="menu"><p class="sample" style="padding:6px 4px 2px">Demo view</p><button class="mi" role="menuitem" data-act="role" data-k="${role==='amb'?'adm':'amb'}">${role==='amb'?'Switch to Breeze team view':'Switch to ambassador view'}</button><button class="mi" role="menuitem" data-act="reset">Reset demo data</button></div></div>`;
+  $('#foot').innerHTML=footer(role);
+  ros.forEach(r=>r.disconnect());ros.length=0;
+  $('#view').innerHTML=V[h]();
+  if(!keepScroll)window.scrollTo(0,0);
+  const af=$('#altfig svg');if(af){const ro=new ResizeObserver(()=>drawAlt(af));ro.observe(af);ros.push(ro)}
+  const rc=$('#racefig svg');if(rc){const ro=new ResizeObserver(()=>drawRace(rc));ro.observe(rc);ros.push(ro)}
+  const bf=$('#balfig svg');if(bf){const ro=new ResizeObserver(()=>drawBalloons(bf));ro.observe(bf);ros.push(ro)}
+  const rf=$('#reachfig svg');if(rf){const ro=new ResizeObserver(()=>drawReach(rf));ro.observe(rf);ros.push(ro)}
+  const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;
+}
+
+function skyBg(W,H,id,seedv){let cs=seedv;const cr=()=>(cs=cs*16807%2147483647)/2147483647;let g=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--b4)"/><stop offset=".55" style="stop-color:var(--b2)"/><stop offset="1" style="stop-color:var(--b0)"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})"/>`;for(let i=0;i<Math.max(4,Math.round(W/150));i++){const cx=cr()*W,cy=20+cr()*H*.75,w=26+cr()*54;g+=`<g fill="var(--cloud)" opacity=".5"><ellipse cx="${cx}" cy="${cy}" rx="${w}" ry="${w*.28}"/><ellipse cx="${cx-w*.28}" cy="${cy-w*.16}" rx="${w*.42}" ry="${w*.28}"/></g>`}return g}
+const short=a=>a.name.split(' ')[0]+' '+a.name.split(' ')[1][0]+'.';
+function drawRace(s){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const L=S.lb,me=ME(),sea=L.period==='season',nar=W<560;
+  const list=ranked(sea?'alt':'month',L.scope==='mine'?me.uni:'all');
+  const ser=a=>sea?a.hist:a.hist.slice(10).map(v=>v-a.hist[10]),n=sea?15:5,sel=selId();
+  const foc=list.slice(0,nar?3:5).map(a=>a.id);if(!foc.includes(sel))foc.push(sel);if(S.role==='amb'&&list.includes(me)&&!foc.includes(me.id))foc.push(me.id);
+  const T=16,B=30,Lm=nar?38:52,Rm=nar?48:176,iw=W-Lm-Rm,ih=H-T-B;
+  const mx=Math.max(...list.map(a=>ser(a)[n-1]))*1.08||1,x=i=>Lm+i/(n-1)*iw,y=v=>T+ih-v/mx*ih;
+  let g=skyBg(W,H,'rsky',11);
+  const step=niceStep(mx/4);
+  for(let v=0;v<=mx;v+=step)g+=`<line x1="${Lm}" x2="${Lm+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink)" stroke-opacity=".08"/><text x="${Lm-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--ink)" opacity=".7">${kf(v)}</text>`;
+  let tl='';if(sea)TIERS.slice(1).forEach(t=>{if(t.lo<mx){g+=`<line x1="${Lm}" x2="${Lm+iw}" y1="${y(t.lo)}" y2="${y(t.lo)}" stroke="var(--navy)" stroke-opacity=".4" stroke-dasharray="4 6"/>`;tl+=`<text x="${Lm+8}" y="${y(t.lo)-6}" font-size="12" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--b2);stroke-width:5px;stroke-linejoin:round">${t.n}</text>`}});
+  const st=new Date(TODAY.getTime()-14*7*DAY);
+  if(sea){let lm=-1;for(let i=0;i<n;i++){const d=new Date(st.getTime()+i*7*DAY);if(d.getMonth()!==lm){lm=d.getMonth();g+=`<text x="${x(i)}" y="${H-9}" font-size="12.5" fill="var(--ink)" opacity=".7">${d.toLocaleDateString('en-US',{month:'short'})}</text>`}}}
+  else for(let i=0;i<n;i++){const d=new Date(st.getTime()+(10+i)*7*DAY);g+=`<text x="${x(i)}" y="${H-9}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="12.5" fill="var(--ink)" opacity=".7">${md(d)}</text>`}
+  const path=a=>ser(a).map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+  list.filter(a=>!foc.includes(a.id)).forEach(a=>{g+=`<path d="${path(a)}" fill="none" stroke="var(--ink)" stroke-opacity=".16" stroke-width="1.4"/>`});
+  const col=a=>`hsl(${a.h} 62% 44%)`;
+  foc.slice().sort((p,q)=>(p===sel)-(q===sel)).forEach(id=>{const a=A(id),hi=id===sel;if(hi)g+=`<path d="${path(a)}" fill="none" stroke="var(--surf)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>`;g+=`<path class="rl" d="${path(a)}" fill="none" stroke="${col(a)}" stroke-width="${hi?4.5:2.5}" stroke-linejoin="round" stroke-linecap="round"/>`});
+  g+=tl;
+  const ends=foc.map(id=>{const a=A(id),v=ser(a)[n-1];return{a,v,y0:y(v),ly:y(v)}}).sort((p,q)=>p.y0-q.y0),gap=nar?28:36;
+  for(let i=1;i<ends.length;i++)if(ends[i].ly-ends[i-1].ly<gap)ends[i].ly=ends[i-1].ly+gap;
+  const over=ends.length?ends[ends.length-1].ly-(T+ih-6):0;if(over>0)ends.forEach(e=>e.ly-=over);
+  if(ends.length&&ends[0].ly<T+12){const d=T+12-ends[0].ly;ends.forEach(e=>e.ly+=d)}
+  const xe=x(n-1),r=nar?12:15,cx=xe+(nar?24:32);
+  ends.forEach(e=>{const a=e.a,c=col(a),rk=list.indexOf(a)+1;
+    g+=`<path d="M${xe} ${e.y0}C${xe+12} ${e.y0} ${cx-r-10} ${e.ly} ${cx-r} ${e.ly}" stroke="${c}" stroke-width="1.6" fill="none"/><circle cx="${xe}" cy="${e.y0}" r="4.5" fill="${c}" stroke="var(--surf)" stroke-width="1.5"/>`;
+    g+=`<g data-act="lbSel" data-id="${a.id}" style="cursor:pointer"><circle cx="${cx}" cy="${e.ly}" r="${r+3}" fill="${a.id===sel?'var(--sky)':'var(--surf)'}"/><circle cx="${cx}" cy="${e.ly}" r="${r}" fill="${c}"/><text x="${cx}" y="${e.ly+4}" text-anchor="middle" font-size="${nar?9.5:11.5}" font-weight="800" fill="#fff">${a.name.split(' ').map(w=>w[0]).join('')}</text>`;
+    if(!nar)g+=`<text x="${cx+r+9}" y="${e.ly-2}" font-size="13" font-weight="700" fill="var(--ink)">${esc(short(a))}${a.id===S.me&&S.role==='amb'?' (you)':''}</text><text x="${cx+r+9}" y="${e.ly+14}" font-size="12" fill="var(--ink)" opacity=".75">#${rk}, ${fmt(e.v)}${sea?' ft':''}</text>`;
+    g+=`</g>`});
+  s.innerHTML=g;
+}
+function niceStep(v){const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;return(m<1.5?1:m<3?2:m<7?5:10)*p}
+function drawBalloons(s){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const L=S.lb,me=ME(),nar=W<600;
+  const cs=campusStats().map(c=>({...c,val:L.sort==='avg'?c.avg:c.tot})).sort((a,b)=>a.val-b.val);
+  const n=cs.length,T=nar?40:52,B=nar?40:70,Lm=nar?8:24,iw=W-Lm*2,ih=H-T-B;
+  const lo=Math.min(...cs.map(c=>c.val))*.75,hi=Math.max(...cs.map(c=>c.val)),y=v=>T+ih-(v-lo)/(hi-lo)*ih,x=i=>Lm+(i+.5)/n*iw;
+  let g=skyBg(W,H,'bsky',29);
+  g+=`<path d="M0 ${H-22}Q${W*.25} ${H-40} ${W*.5} ${H-26}T${W} ${H-30}V${H}H0z" fill="var(--hill)"/>`;
+  const r=Math.min(nar?15:24,iw/n*.36);
+  cs.forEach((c,i)=>{const cx=x(i),cy=y(c.val),rk=n-i,col=`hsl(${c.u.h} 68% 50%)`,mine=S.role==='amb'&&c.u.id===me.uni,adm=S.role==='adm';
+    g+=`<line x1="${cx}" x2="${cx}" y1="${cy+r*1.9}" y2="${H-26}" stroke="var(--ink)" stroke-opacity=".22" stroke-dasharray="2 4"/>`;
+    g+=`<g ${adm?`data-act="campus" data-id="${c.u.id}" style="cursor:pointer"`:''}>`;
+    if(mine)g+=`<ellipse cx="${cx}" cy="${cy}" rx="${r+6}" ry="${r*1.12+6}" fill="none" stroke="var(--coral)" stroke-width="3"/>`;
+    g+=`<path d="M${cx-r*.62} ${cy+r*.85}L${cx-r*.22} ${cy+r*1.5}M${cx+r*.62} ${cy+r*.85}L${cx+r*.22} ${cy+r*1.5}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.2"/><ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*1.12}" fill="${col}"/><ellipse cx="${cx}" cy="${cy}" rx="${r*.42}" ry="${r*1.12}" fill="#fff" opacity=".22"/><ellipse cx="${cx-r*.35}" cy="${cy-r*.45}" rx="${r*.18}" ry="${r*.3}" fill="#fff" opacity=".45"/><rect x="${cx-r*.28}" y="${cy+r*1.5}" width="${r*.56}" height="${r*.4}" rx="2" fill="#8a5a2b"/>`;
+    g+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="${nar?(r<13?8:9.5):12}" font-weight="800" fill="#fff">${c.u.code}</text>`;
+    g+=`<text x="${cx}" y="${cy-r*1.12-8}" text-anchor="middle" font-size="${nar?11:13}" font-weight="800" fill="var(--ink)" style="paint-order:stroke;stroke:var(--b3);stroke-width:4px">#${rk}</text>`;
+    if(!nar)g+=`<text x="${cx}" y="${cy+r*1.9+16}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--b1);stroke-width:4px">${esc(c.u.short)}</text><text x="${cx}" y="${cy+r*1.9+31}" text-anchor="middle" font-size="12" fill="var(--ink)" style="paint-order:stroke;stroke:var(--b1);stroke-width:4px">${kf(c.val)} ft</text>`;
+    g+=`</g>`});
+  s.innerHTML=g;
+}
+function eta(me){const h=[...me.hist.slice(0,-1),me.alt],t=tierOf(me.alt),nx=TIERS[t+1];const rate=Math.max(300,(h[14]-h[10])/4);return new Date(TODAY.getTime()+(nx?(nx.lo-me.alt)/rate:0)*7*DAY)}
+function drawAlt(s){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const me=ME(),hist=[...me.hist.slice(0,-1),me.alt],N=32,nar=W<520,G=nar?88:108,pb=30,ph=H-pb,bh=ph/5,pr=nar?10:16;
+  const x=i=>G+i/(N-1)*(W-G-pr);
+  const y=v=>{const t=tierOf(v),T=TIERS[t],f=Math.min(1,(v-T.lo)/(T.hi-T.lo));return ph-(t+f)*bh};
+  const lab=bh>=44;
+  let g=TIERS.map((t,i)=>{const top=ph-(i+1)*bh;return `<rect x="0" y="${top}" width="${W}" height="${bh}" fill="var(--b${i})"/><text x="12" y="${top+(lab?bh/2-3:bh/2+4)}" font-size="${nar?12:13}" font-weight="700" fill="var(--ink)">${t.n}</text>${lab?`<text x="12" y="${top+bh/2+13}" font-size="${nar?11.5:12}" fill="var(--mute)">${kf(t.lo)} ft</text>`:''}`}).join('');
+  g+=`<rect x="${G-8}" y="0" width="1" height="${ph}" fill="var(--ink)" opacity=".12"/>`;
+  const start=new Date(TODAY.getTime()-14*7*DAY);let lm=-1,lx0=-99;
+  for(let i=0;i<N;i++){const d=new Date(start.getTime()+i*7*DAY);if(d.getMonth()!==lm){lm=d.getMonth();const xi=x(i);if(xi-lx0>=(nar?34:40)&&xi<W-28){lx0=xi;g+=`<line x1="${xi}" x2="${xi}" y1="${ph}" y2="${ph+6}" stroke="var(--mute)"/><text x="${xi+4}" y="${H-9}" font-size="12.5" fill="var(--mute)">${d.toLocaleDateString('en-US',{month:'short'})}</text>`}}}
+  const pts=hist.map((v,i)=>[x(i),y(v)]),[tx,ty]=pts[14];
+  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  g+=`<path d="${line}L${tx} ${ph}L${G} ${ph}z" fill="#fff" opacity=".35"/><path d="${line}" fill="none" stroke="var(--sky)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g+=`<line x1="${tx}" x2="${tx}" y1="${ty+16}" y2="${ph}" stroke="var(--ink)" stroke-dasharray="2 4" opacity=".35"/><text x="${tx+8}" y="${ph-8}" font-size="12.5" font-weight="700" fill="var(--ink)">Today</text>`;
+  const t=tierOf(me.alt),nx=TIERS[t+1];
+  if(nx){const rate=Math.max(300,(hist[14]-hist[10])/4),wn=(nx.lo-me.alt)/rate,ex=Math.min(N-1,14+wn),px=x(ex),py=y(nx.lo),when=new Date(TODAY.getTime()+wn*7*DAY);
+    const dx=px-tx,dy=py-ty,len=Math.hypot(dx,dy)||1,sx=tx+dx/len*22,sy=ty+dy/len*22;
+    g+=`<path d="M${sx} ${sy}L${px} ${py}" stroke="var(--navy)" stroke-width="2.5" stroke-dasharray="6 6" fill="none" opacity=".7"/><circle cx="${px}" cy="${py}" r="6" fill="var(--surf)" stroke="var(--navy)" stroke-width="2.5"/>`;
+    if(!nar){const right=px<W-190;g+=`<text x="${right?px+12:px-12}" y="${py-10}" text-anchor="${right?'start':'end'}" font-size="13" font-weight="700" fill="var(--ink)">${nx.n} around ${md(when)}</text>`}}
+  const [qx,qy]=pts[13],ang=Math.atan2(ty-qy,tx-qx)*180/Math.PI;
+  g+=`<circle cx="${tx}" cy="${ty}" r="17" fill="var(--surf)" opacity=".85"/><g transform="translate(${tx} ${ty}) rotate(${ang}) scale(.9)"><path d="M-16-2.6h26q8 0 9 2.6-1 2.6-9 2.6h-26z" fill="var(--navy)"/><path d="M2-2.5l-7-13h-5l4 13zM2 2.5l-7 13h-5l4-13zM-12-2.5l-4-7h-3l2 7zM-12 2.5l-4 7h-3l2-7z" fill="var(--navy)"/></g>`;
+  s.innerHTML=g;
+}
+function drawReach(s){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const w=weekly(),mx=Math.max(...w.map(d=>d.r))*1.15,L=46,B=28,T=14,R=10,iw=W-L-R,ih=H-T-B;
+  const x=i=>L+i/(w.length-1)*iw,y=v=>T+ih-v/mx*ih;
+  let g='';const step=Math.pow(10,Math.floor(Math.log10(mx/3)));const tk=Math.ceil(mx/3/step)*step;
+  for(let v=0;v<mx;v+=tk)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${kf(v)}</text>`;
+  const st=new Date(TODAY.getTime()-14*7*DAY);
+  w.forEach((d,i)=>{const k=w.length-1-i;if(k%(W<520?4:2)===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="${k===0?'end':'middle'}" font-size="12" fill="var(--mute)">${md(new Date(st.getTime()+i*7*DAY))}</text>`});
+  const ln=w.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(d.r).toFixed(1)).join('');
+  g+=`<path d="${ln}L${x(w.length-1)} ${y(0)}L${x(0)} ${y(0)}z" fill="var(--sky)" opacity=".16"/><path d="${ln}" fill="none" stroke="var(--sky)" stroke-width="3" stroke-linejoin="round"/>`;
+  const mi=w.reduce((b,d,i)=>d.r>w[b].r?i:b,0),top=Object.entries(w[mi].cs).sort((a,b)=>b[1]-a[1])[0];
+  g+=`<circle cx="${x(mi)}" cy="${y(w[mi].r)}" r="5" fill="var(--sky)" stroke="var(--surf)" stroke-width="2"/>`;
+  if(top){const left=x(mi)>W*.6;g+=`<text x="${x(mi)+(left?-10:10)}" y="${y(w[mi].r)+4}" text-anchor="${left?'end':'start'}" font-size="13" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--surf);stroke-width:4px">${kf(w[mi].r)}, driven by ${esc(C(top[0]).title)}</text>`}
+  s.innerHTML=g;
+}
+
+const modal=$('#modal'),drawer=$('#drawer');
+function openModal(html,wide){modal.innerHTML=`<div class="mbox ${wide?'w':''}" role="dialog" aria-modal="true">${html}</div>`;modal.classList.add('show');setTimeout(()=>{const f=modal.querySelector('input,select,textarea,button');f&&f.focus()},50)}
+function closeAll(){modal.classList.remove('show');modal.innerHTML='';drawer.classList.remove('show');const p=$('#pop');p&&p.classList.remove('show');const u=$('#um');u&&u.classList.remove('show')}
+let tt;function toast(x){const t=$('#toast');t.innerHTML=ico('check',18)+'<span>'+esc(x)+'</span>';t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+const mh=t=>`<div class="mh"><h2>${esc(t)}</h2><button class="ib" data-act="close" aria-label="Close">${ico('close')}</button></div>`;
+
+function openCh(id){
+  const c=C(id),st=chStatus(c),me=ME(),adm=S.role==='adm';
+  const ps=S.posts.filter(p=>p.ch===id);
+  let form='';
+  if(adm){form=`<div class="mg">${[['Submitted',ps.length],['Approved',ps.filter(p=>p.status==='approved').length],['Reach',kf(ps.filter(p=>p.status==='approved').reduce((s,p)=>s+p.reach,0))],['BreezePoints awarded',kf(ps.filter(p=>p.status==='approved').length*c.pts)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</div><div class="fbar"><button class="btn ghost" data-act="feedCh" data-id="${c.id}">See posts in the social feed</button>${c.status==='live'?`<button class="btn bad" data-act="closeCh" data-id="${c.id}">Close challenge</button>`:''}</div>`}
+  else if(st==='open'){form=`<form data-form="submit" data-id="${c.id}" class="mb" style="padding:18px;background:var(--bg);border-radius:16px" novalidate><h2>Submit your post</h2><div class="f2"><label class="fld">Platform<select id="sp">${c.plat.map(p=>`<option value="${p}">${PL[p].n}</option>`).join('')}</select></label><label class="fld">Post link<input id="su" type="url" inputmode="url" placeholder="${c.plat[0]==='tt'?'https://www.tiktok.com/@you/video/…':c.plat[0]==='x'?'https://x.com/you/status/…':'https://www.instagram.com/p/…'}"></label></div><label class="fld">Anything we should know? <small>Optional</small><textarea id="sn" placeholder="Like which route you flew, or a collab with another ambassador"></textarea></label><p class="err" id="serr"></p><button class="btn" type="submit">Submit for review</button><p class="sample">The Breeze team reviews within 48 hours. BreezePoints land in your Breezy Rewards account when it is approved.</p></form>`}
+  else if(st==='pending'){form=`<div class="prev"><span class="pill warn">In review</span><p style="margin-top:8px">Submitted ${ago(ps.find(p=>p.amb===S.me).date)}. You will get a notification when it is approved.</p></div>`}
+  else if(st==='done'){const p=ps.find(p=>p.amb===S.me&&p.status==='approved');form=`<div class="prev"><span class="pill ok">Completed, +${fmt(c.pts+p.bonus)} BreezePoints</span><p style="margin-top:8px">${kf(p.reach)} reached, ${pc(er(p))} engagement rate.</p></div>`}
+  else form=`<div class="prev"><span class="pill mute">Closed</span><p style="margin-top:8px">This challenge closed ${md(c.due)}.</p></div>`;
+  openModal(`${mh(c.title)}<div class="mb"><div class="ban">${scene(c.scene,3)}</div><div class="fbar"><span class="plat">${c.plat.map(pIco).join('')}</span><span class="pill">${esc(c.fmt)}</span><span class="pill">+${fmt(c.pts)} BreezePoints</span><span class="sample">${c.status==='closed'?'Closed':'Closes'} ${md(c.due)}</span></div><p>${esc(c.brief)}</p><ul class="reqs">${c.reqs.map(r=>`<li>${ico('check',18)}<span>${esc(r)}</span></li>`).join('')}</ul><div class="tags">${c.tags.map(t=>`<button class="tag" data-act="copy" data-v="${esc(t)}">${esc(t)}</button>`).join('')}${adm?'':`<button class="tag" data-act="copy" data-v="${me.code}">Code: ${me.code}</button>`}<span class="sample">Tap to copy</span></div>${form}</div>`);
+}
+function openPost(id){
+  const p=S.posts.find(x=>x.id===id),a=A(p.amb),c=C(p.ch),adm=S.role==='adm';
+  const m=[['Reach',kf(p.reach)],[p.plat==='x'?'Impressions':'Views',p.views?kf(p.views):kf(p.reach)],['Likes',kf(p.likes)],['Comments',kf(p.comments)],['Shares',kf(p.shares)],['Saves',kf(p.saves)],['Eng. rate',pc(er(p))],['Media value','$'+kf(emv(p))]];
+  drawer.innerHTML=`${mh(PL[p.plat].n+' '+p.fmt.toLowerCase())}<div class="dimg">${scene(c.scene,p.v)}</div><div class="mb"><div class="who2">${av(a)}<div><b>${esc(a.name)}</b><small>${esc(a.handle)}, ${esc(U(a.uni).short)}, ${kf(a.fol)} followers</small></div></div><p>${esc(p.cap)}</p><p class="url">${esc(p.url)}, posted ${ago(p.date)}</p><dl class="mg">${m.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="fbar"><span class="sample">Challenge</span><b>${esc(c.title)}</b><span class="pill ${p.status==='approved'?'ok':p.status==='pending'?'warn':'bad'}">${p.status==='approved'?'+'+fmt(c.pts+p.bonus)+' BreezePoints awarded':p.status==='pending'?'In review':'Not approved'}</span></div>${adm?(p.status==='pending'?`<div class="fbar"><button class="btn ok" data-act="approve" data-id="${p.id}">${ico('check',18)} Approve, +${fmt(c.pts)} BP</button><button class="btn bad" data-act="reject" data-id="${p.id}">Reject</button></div>`:p.status==='approved'?`<div><p class="fld" style="margin-bottom:8px">Award a bonus</p><div class="fbar">${[100,250,500].map(b=>`<button class="btn ghost sm" data-act="bonus" data-id="${p.id}" data-v="${b}">+${b} BP</button>`).join('')}<button class="btn ${p.feat?'ok':'navy'} sm" data-act="feat" data-id="${p.id}">${p.feat?ico('check',16)+' Marked for reshare':'Mark for reshare on @flybreeze'}</button></div>${p.bonus?`<p class="sample" style="margin-top:8px">${fmt(p.bonus)} bonus BreezePoints awarded so far.</p>`:''}</div>`:''):''}<div class="fbar"><button class="btn ghost" data-act="dm" data-id="${a.id}">${ico('messages',18)} ${adm?'Message '+esc(a.name.split(' ')[0]):'Ask the Breeze team'}</button></div></div>`;
+  drawer.classList.add('show');
+}
+function award(p,bonus){const a=A(p.amb),c=C(p.ch),pts=c.pts+bonus;p.status='approved';p.bonus+=bonus;a.alt+=pts;a.bal+=pts;a.month+=pts;a.hist[14]=a.alt;if(a.id===S.me)S.notes.amb.unshift({x:`Seriously nice: your ${c.title} post was approved. +${fmt(pts)} BreezePoints`,t:new Date(),u:true});return pts}
+
+function newCh(){
+  openModal(`${mh('New challenge')}<form class="mb" data-form="newch" novalidate><div class="f2"><div class="mb" style="padding:0"><label class="fld">Title<input id="nt" maxlength="48" placeholder="Snow day send-off"></label><label class="fld">Brief<textarea id="nb" placeholder="What should ambassadors post, and what makes it great?"></textarea></label><div><p class="fld" style="margin-bottom:8px">Platforms</p><div class="chips">${['ig','tt','x'].map(p=>`<label class="chip"><input type="checkbox" value="${p}" ${p==='ig'?'checked':''} name="np" style="width:18px;height:18px"> ${PL[p].n}</label>`).join('')}</div></div><div class="f2"><label class="fld">Format<select id="nf"><option>Reel</option><option>Post</option><option>Carousel</option><option>Story</option><option>TikTok</option><option>Any</option></select></label><label class="fld">BreezePoints reward<select id="npts"><option value="400">400 BreezePoints</option><option value="800">800 BreezePoints</option><option value="1200" selected>1,200 BreezePoints</option><option value="1500">1,500 BreezePoints</option><option value="2000">2,000 BreezePoints</option></select></label></div><div class="f2"><label class="fld">Closes in<select id="nd"><option value="7">1 week</option><option value="14" selected>2 weeks</option><option value="30">30 days</option></select></label><label class="fld">Hashtag<input id="nh" placeholder="#BreezeSnowDay"></label></div><label class="fld">Who can join<select id="nw"><option value="all">All campuses</option>${S.unis.map(u=>`<option value="${u.id}">${esc(u.short)} only</option>`).join('')}</select></label></div><div><p class="fld" style="margin-bottom:8px">Preview</p><div class="prev" id="npv"></div><p class="sample" style="margin-top:10px">Publishing notifies every ambassador who can join and posts in Announcements.</p></div></div><p class="err" id="nerr"></p><div class="fbar"><button class="btn" type="submit">Publish challenge</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div></form>`,true);
+  const pv=()=>{const plats=[...modal.querySelectorAll('[name=np]:checked')].map(i=>i.value);const c={id:'tmp',title:$('#nt').value||'Untitled challenge',plat:plats.length?plats:['ig'],fmt:$('#nf').value,pts:+$('#npts').value,due:daysFrom(+$('#nd').value),status:'live',new:true};const save=S.posts;S.posts=[];$('#npv').innerHTML=pass(c).replace('<button','<div').replace(/<\/button>$/,'</div>');S.posts=save};
+  modal.querySelector('form').addEventListener('input',pv);pv();
+}
+
+const REP={amb:['Love it. Send me a draft before you post and I will give you notes.','Good question. Let me check with the social team and get back to you today.','Yes! That counts for the challenge as long as #BreezeAmbassador is in the caption.','Perfect, thank you Maya.'],grp:['count me in','same here','yes, let us pass USF','on my way to the union now'],sofia:['Thank you!! sending it now','Got it, will do'],jacob:['Awesome, thank you!','Great, I will loop in Mckenna and Spencer']};
+function sendChat(){
+  const inp=$('#chatin');const x=inp.value.trim();if(!x)return;
+  const role=S.role,k=S.chan[role],c=S.chat[k],from=role==='amb'?S.me:'adm';
+  c.msgs.push({f:from,x,t:new Date()});S.read[role][k]=c.msgs.length;
+  if(role==='adm'&&k==='ann')S.notes.amb.unshift({x:'Announcement: '+x.slice(0,70),t:new Date(),u:true});
+  if(role==='adm'&&k==='dm-maya')S.notes.amb.unshift({x:'Jordan from Breeze sent you a message',t:new Date(),u:true});
+  if(role==='amb'&&k==='dm-maya')S.notes.adm.unshift({x:'Maya Chen sent you a message',t:new Date(),u:true});
+  let rep=null;
+  if(role==='amb'&&c.kind==='dm')rep=['adm',REP.amb[c.msgs.filter(m=>m.f==='adm').length%REP.amb.length]];
+  else if(role==='amb'&&c.kind==='ch'){const pool=S.amb.filter(a=>(c.who==='all'||a.uni===c.who)&&a.id!==S.me);rep=[pool[Math.floor(Math.random()*pool.length)].id,REP.grp[Math.floor(Math.random()*REP.grp.length)]]}
+  else if(role==='adm'&&c.kind==='dm'&&c.who!==S.me)rep=[c.who,(REP[c.who]||REP.grp)[c.msgs.length%2]];
+  render(true);$('#chatin').focus();
+  if(rep){setTimeout(()=>{S.typing={ch:k,n:rep[0]==='adm'?'Jordan':A(rep[0]).name.split(' ')[0]};if(S.chan[S.role]===k&&$('#typing'))$('#typing').textContent=S.typing.n+' is typing…'},700);
+    setTimeout(()=>{S.typing=null;c.msgs.push({f:rep[0],x:rep[1],t:new Date()});const v=$('#chatin')?.value||'';const viewing=$('#msgs')&&S.chan[S.role]===k;render(true);if(viewing&&$('#chatin')){$('#chatin').value=v;$('#chatin').focus()}},2400)}
+}
+
+document.addEventListener('click',e=>{
+  if(e.target===modal){closeAll();return}
+  const pop=$('#pop');if(pop&&pop.classList.contains('show')&&!e.target.closest('#pop')&&!e.target.closest('[data-act=bell]'))pop.classList.remove('show');const um=$('#um');if(um&&um.classList.contains('show')&&!e.target.closest('[data-act=umenu]'))um.classList.remove('show');
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const act=el.dataset.act,id=el.dataset.id,k=el.dataset.k,v=el.dataset.v;
+  if(act==='role'){if(S.role!==k){S.role=k;closeAll();location.hash=k==='amb'?'home':'overview';if(location.hash.slice(1)===(k==='amb'?'home':'overview'))render()}}
+  else if(act==='openCh'){const c=C(id);if(c.new&&S.role==='amb')c.new=false;openCh(id)}
+  else if(act==='openPost'){openPost(id)}
+  else if(act==='close'){closeAll()}
+  else if(act==='chF'){S.chF=k;render(true)}
+  else if(act==='mineF'){S.mineF=k;render(true)}
+  else if(act==='lb'){S.lb[k]=v;render(true)}
+  else if(act==='lbSel'){S.lb.sel=id;render(true)}
+  else if(act==='feed'){S.feed[k]=v;render(true)}
+  else if(act==='chan'){S.chan[S.role]=id;render(true)}
+  else if(act==='bell'){$('#pop').classList.toggle('show')}
+  else if(act==='umenu'){$('#um').classList.toggle('show')}
+  else if(act==='texts'){toast(S.role==='amb'?'Texts are on. You will hear about new challenges first':'Texts are on for standout posts')}
+  else if(act==='markRead'){S.notes[S.role].forEach(n=>n.u=false);render(true)}
+  else if(act==='copy'){navigator.clipboard?.writeText(v).then(()=>toast('Copied '+v),()=>toast(v+' is ready to paste'))}
+  else if(act==='approve'){const p=S.posts.find(x=>x.id===id);const b=$('#bon-'+id);const pts=award(p,b?+b.value:0);closeAll();render(true);toast(`Approved. ${A(p.amb).name} earned ${fmt(pts)} BreezePoints`)}
+  else if(act==='reject'){const p=S.posts.find(x=>x.id===id);openModal(`${mh('Reject this post?')}<form class="mb" data-form="reject" data-id="${id}"><p>${esc(A(p.amb).name)} gets your note so they can fix it and resubmit.</p><label class="fld">Reason<select id="rr"><option>Missing #BreezeAmbassador disclosure</option><option>Does not match the challenge brief</option><option>Post is private or the link is broken</option><option>Content does not meet brand guidelines</option></select></label><div class="fbar"><button class="btn bad" type="submit">Reject and notify</button><button class="btn ghost" type="button" data-act="close">Keep in queue</button></div></form>`)}
+  else if(act==='bonus'){const p=S.posts.find(x=>x.id===id),a=A(p.amb);p.bonus+=+v;a.alt+=+v;a.bal+=+v;a.month+=+v;a.hist[14]=a.alt;if(a.id===S.me)S.notes.amb.unshift({x:`Bonus from the Breeze team: +${v} BreezePoints for your ${C(p.ch).title} post`,t:new Date(),u:true});openPost(id);render(true);toast(`+${v} bonus BreezePoints sent to ${a.name}`)}
+  else if(act==='feat'){const p=S.posts.find(x=>x.id===id);p.feat=!p.feat;if(p.feat&&p.amb===S.me)S.notes.amb.unshift({x:'The Breeze team is resharing your post on @flybreeze',t:new Date(),u:true});openPost(id);render(true);if(p.feat)toast('Marked for reshare. The social team will see it in their queue')}
+  else if(act==='dm'){closeAll();if(S.role==='amb'){S.chan.amb='dm-maya';location.hash='messages'}else{const key='dm-'+id;if(!S.chat[key]){const a=A(id);S.chat[key]={name:a.name,kind:'dm',who:id,msgs:[]};S.read.adm[key]=0}S.chan.adm=key;location.hash='inbox'}render()}
+  else if(act==='redeem'){const r=STORE.find(x=>x.id===id),me=ME();openModal(`${mh('Redeem '+r.n+'?')}<div class="mb"><p>${fmt(r.c)} BreezePoints come out of your Breezy Rewards balance, leaving ${fmt(me.bal-r.c)}. Your altitude stays at ${fmt(me.alt)} ft.</p><p class="sample">Rewards are subject to the Breezy Rewards terms.</p><div class="fbar"><button class="btn" data-act="confirmRedeem" data-id="${id}">Redeem ${fmt(r.c)} BreezePoints</button><button class="btn ghost" data-act="close">Not now</button></div></div>`)}
+  else if(act==='confirmRedeem'){const r=STORE.find(x=>x.id===id),me=ME();me.bal-=r.c;S.redeemed.unshift({n:r.n,c:r.c,t:new Date()});S.notes.adm.unshift({x:`${me.name} redeemed ${r.n}`,t:new Date(),u:true});closeAll();render(true);toast(`Redeemed ${r.n}. Check your school email for the voucher`)}
+  else if(act==='newCh'){newCh()}
+  else if(act==='feedCh'){S.feed={plat:'all',uni:'all',ch:id,sort:'new'};closeAll();location.hash='social'}
+  else if(act==='closeCh'){C(id).status='closed';closeAll();render(true);toast('Challenge closed. Pending submissions stay in the review queue')}
+  else if(act==='campus'){const c=campusStats().find(x=>x.u.id===id);drawer.innerHTML=`${mh(c.u.name)}<div class="mb"><dl class="mg">${[['Crew',c.n],['Altitude',kf(c.tot)],['Posts',c.posts],['Reach',kf(c.reach)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><h2>Roster</h2><div class="list">${c.m.slice().sort((a,b)=>b.alt-a.alt).map(a=>{const ps=S.posts.filter(p=>p.amb===a.id&&p.status==='approved');return `<div class="row">${av(a,'s')}<div class="grow"><div class="t">${esc(a.name)}</div><div class="s">${esc(a.handle)}, ${ps.length} posts, ${kf(ps.reduce((s,p)=>s+p.reach,0))} reach</div></div><span class="v">${fmt(a.alt)} ft</span><button class="ib" data-act="dm" data-id="${a.id}" aria-label="Message ${esc(a.name)}">${ico('messages',18)}</button></div>`}).join('')}</div></div>`;drawer.classList.add('show')}
+  else if(act==='reset'){init();closeAll();location.hash='home';render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='\\'&&!e.target.matches('input,textarea,select')){const r=S.role==='amb'?'adm':'amb';S.role=r;closeAll();location.hash=r==='amb'?'home':'overview'}if(e.key==='Enter'&&e.target.matches('.rq .thumb,.br[data-act]'))e.target.click()});
+document.addEventListener('change',e=>{const f=e.target.dataset.feed;if(f){S.feed[f]=e.target.value;render(true)}});
+document.addEventListener('submit',e=>{
+  const f=e.target.dataset.form;if(!f)return;e.preventDefault();
+  if(f==='chat')sendChat();
+  else if(f==='submit'){
+    const c=C(e.target.dataset.id),p=$('#sp').value,u=$('#su').value.trim();
+    const dom={ig:'instagram.com',tt:'tiktok.com',x:'x.com'}[p];
+    if(!/^https?:\/\/\S+\.\S+/.test(u)){$('#serr').textContent='Paste the full link to your post, starting with https://';return}
+    if(!u.includes(dom)&&!(p==='x'&&u.includes('twitter.com'))){$('#serr').textContent=`That link is not from ${PL[p].n}. Check the platform or paste the ${dom} link.`;return}
+    const me=ME();
+    S.posts.unshift({id:'p'+Date.now(),amb:me.id,ch:c.id,plat:p,fmt:c.fmt==='Any'?(p==='tt'?'TikTok':p==='x'?'Post':'Reel'):c.fmt,cap:CAPS[c.id]?CAPS[c.id][0]+' '+c.tags.join(' '):c.title+' '+c.tags.join(' '),date:new Date(),reach:Math.round(me.fol*.42),views:p==='x'?0:Math.round(me.fol*.6),likes:Math.round(me.fol*.035),comments:28,shares:19,saves:34,status:'pending',v:Date.now()%97,bonus:0,feat:false,url:u.replace(/^https?:\/\/(www\.)?/,''),checks:{tag:true,hash:true,disc:true}});
+    S.notes.adm.unshift({x:`${me.name} submitted ${c.title}`,t:new Date(),u:true});
+    closeAll();S.chF='pending';render(true);toast('Seriously nice. The Breeze team reviews within 48 hours');
+  }else if(f==='reject'){
+    const p=S.posts.find(x=>x.id===e.target.dataset.id);p.status='rejected';const why=$('#rr').value;
+    if(p.amb===S.me)S.notes.amb.unshift({x:`Your ${C(p.ch).title} post needs changes: ${why}`,t:new Date(),u:true});
+    closeAll();render(true);toast(`Rejected. ${A(p.amb).name} was notified`);
+  }else if(f==='newch'){
+    const t=$('#nt').value.trim(),b=$('#nb').value.trim(),plats=[...modal.querySelectorAll('[name=np]:checked')].map(i=>i.value);
+    if(!t||!b||!plats.length){$('#nerr').textContent='Add a title, a brief and at least one platform to publish.';return}
+    let h=$('#nh').value.trim();if(h&&!h.startsWith('#'))h='#'+h;
+    const c={id:'c'+Date.now(),title:t,brief:b,plat:plats,fmt:$('#nf').value,pts:+$('#npts').value,due:daysFrom(+$('#nd').value),scene:['tail','skyline','beach','window'][S.ch.length%4],reqs:['Tag @flybreeze','Add #BreezeAmbassador so we can count it'],tags:[h||'#FlyBreeze','#BreezeAmbassador'],status:'live',new:true,created:new Date()};
+    S.ch.unshift(c);S.chat.ann.msgs.push({f:'adm',x:`New challenge: ${t}. +${fmt(c.pts)} BreezePoints, closes ${md(c.due)}.`,t:new Date()});
+    S.notes.amb.unshift({x:`New challenge: ${t}. +${fmt(c.pts)} BreezePoints`,t:new Date(),u:true});
+    closeAll();render(true);toast(`Published to ${S.amb.length} ambassadors`);
+  }
+});
+window.addEventListener('hashchange',()=>{closeAll();render()});
+init();render();
+}
+</script>
+</body>
+</html>
