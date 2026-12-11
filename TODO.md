@@ -28,10 +28,9 @@ Decided so far:
 
 Still to do:
 - [ ] Drop in photos at these paths in `public/assets/img/storyline/` (placeholders show until then):
-  - `origin-medallion.jpg` (Presidential Scholars medallion; no clearly licensed public image found)
 - [x] Innosight chapter + portfolio: Decision Architecture Map (live LANL-model rebuild) replaces the placeholder org chart
 - [x] Photos from the 'Portfolio website Photos' album: headshot (portfolio About), mock trial team (homepage), case competition wins (portfolio Awards); Brazil photos (homepage)
-- [ ] Presidential Scholar medal photo: not in the album yet (`origin-medallion.jpg`)
+- [x] Presidential Scholar medal photo (homepage origin chapter)
 - [ ] Personality shots (wakeboarding, tennis, sunset, trail) and action shots (presenting, at the desk, classroom): decide where they go
 - [x] Creamies chapter: real creamies.com homepage, linked to the live site
 - [ ] Logos for Innosight, Sandbox, Ballard Center, Creamies, AI Foundry (text wordmarks for now)

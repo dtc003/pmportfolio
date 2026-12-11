@@ -215,6 +215,8 @@
 .media-frame--square { aspect-ratio: 1; }
 .media-frame--site { aspect-ratio: 16 / 9; border-radius: 0 0 var(--radius-md) var(--radius-md); }
 .media-frame--medal { aspect-ratio: 4 / 3; }
+.media-frame--portrait { aspect-ratio: 4 / 5; }
+.media-frame--portrait img { object-position: top center; }
 .media-frame--medal img { object-fit: contain; }
 
 .media-logo,
@@ -755,4 +757,19 @@ html.anim [data-reveal] .track li.pop { transform: translateY(6px); }
   .track li { padding: 0 0 0 28px; }
   .canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-template-areas: "vp im" "kp ka" "kr cr" "ch cs" "co co"; }
   .photo-strip { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Mock trial loop: diagram and callout side by side when the card is wide */
+.viz--loop {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 24px;
+  align-items: center;
+}
+.viz--loop .viz-head { grid-column: 1 / -1; }
+.viz--loop .callout::before { display: none; }
+@media (max-width: 640px) {
+  .viz--loop { grid-template-columns: 1fr; }
+  .viz--loop .callout::before { display: block; }
 }
