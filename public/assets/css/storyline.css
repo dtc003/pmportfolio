@@ -563,6 +563,25 @@ html:not(.anim) .org-node text { transition: none; }
   background: var(--bg-alt);
   border-bottom: 1px solid var(--border);
 }
+.browser--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 200ms ease-out, transform 200ms ease-out;
+}
+.browser--link:hover,
+.browser--link:focus-visible {
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+.browser-bar .browser-visit {
+  margin-left: auto;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.browser--link:hover .browser-visit,
+.browser--link:focus-visible .browser-visit { color: var(--text); }
 .browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); }
 .browser-bar span {
   margin-left: 10px;

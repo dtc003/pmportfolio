@@ -29,8 +29,8 @@ Decided so far:
 Still to do:
 - [ ] Drop in photos at these paths in `public/assets/img/storyline/` (placeholders show until then):
   - `mock-trial-team.jpg`, `brazil-photo-1.jpg`, `brazil-photo-2.jpg`
-  - `creamies-site.jpg` (screenshot of the site, ~16:9)
   - `origin-medallion.jpg` (Presidential Scholars medallion; no clearly licensed public image found)
+- [x] Creamies chapter: real creamies.com homepage, linked to the live site
 - [ ] Logos for Innosight, Sandbox, Ballard Center, Creamies, AI Foundry (text wordmarks for now)
 - [ ] Review copy and illustrative bits: speaker monograms, interview quotes, Portuguese line, Brazil route cities, "Flight Log" title
 - [ ] Commit the branch and deploy
