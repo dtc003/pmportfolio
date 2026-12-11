@@ -54,7 +54,7 @@
 
     <section id="projects">
       <h2 class="section-heading"><span class="idx">02</span> Featured Projects</h2>
-      <p class="section-lede">Three builds: a full product with a paywall that real teams use, a prototype made in an hour for a pitch, and the first web app I ever built.</p>
+      <p class="section-lede">Four builds: a full product with a paywall that real teams use, a consulting tool rebuilt for the public, a prototype made in an hour for a pitch, and the first web app I ever built.</p>
       <div class="case-list">
 
         <article class="case panel">
@@ -106,12 +106,58 @@
 
         <article class="case panel">
           <div class="case-top">
+            <a class="case-shot" href="https://lanl-decision-architecture.vercel.app" target="_blank" rel="noopener" aria-label="Open the Decision Architecture Map">
+              <span class="case-chrome" aria-hidden="true"><i></i><i></i><i></i><span>lanl-decision-architecture.vercel.app</span></span>
+              <img src="/assets/img/projects/decision-architecture.jpg" alt="Decision Architecture Map homepage: 'Decision architecture of a national laboratory, made navigable,' with 15 boards, 22 decision types, 24 leaders and a five-tier governance stack" width="1389" height="868" loading="lazy">
+            </a>
+            <div class="case-head">
+              <span class="case-idx">02 · Client work, rebuilt</span>
+              <h3>Decision Architecture Map</h3>
+              <p class="case-summary">An interactive map of how decisions move through the boards, councils and leaders of a national laboratory. It's a public rebuild of a tool I made at Innosight.</p>
+              <div class="tag-row">
+                <span class="tag">JavaScript</span>
+                <span class="tag">Data Viz</span>
+                <span class="tag">Org Design</span>
+                <span class="tag">Vercel</span>
+              </div>
+              <div class="project-links">
+                <a href="https://lanl-decision-architecture.vercel.app" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View Live</a>
+                <a href="https://github.com/dtc003/lanl-decision-map" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              </div>
+            </div>
+          </div>
+          <div class="case-cols">
+            <div class="case-col">
+              <h4>What it is</h4>
+              <p>At Innosight, I mapped the decision architecture of an FFRDC, with a 17-member board and 23+ executives, in HTML as an interactive resource for a 4,000+ person organization. It answers the question people inside a big institution ask constantly: who decides this, and in what order?</p>
+              <p>The original ran on confidential client data, so this version uses a synthetic dataset. Only the top-level layout follows Los Alamos National Laboratory's public org chart. Every board below that, and every person, threshold and decision right, is invented.</p>
+            </div>
+            <div class="case-col">
+              <h4>How it works</h4>
+              <ul>
+                <li><strong>One data model:</strong> a single file defines 15 boards and councils across five tiers, 22 decision types and 24 leaders. Each decision has an ordered route and a RACI map, and every view reads from it.</li>
+                <li><strong>By Board:</strong> a tiered network. Pick a decision and play its route step by step, with each board's role: initiate, review, recommend, decide, approve or inform.</li>
+                <li><strong>By Decision:</strong> a filterable catalog where each card opens its threshold, cycle time, route and RACI leaders.</li>
+                <li><strong>By Leader:</strong> a connection map from each leader to their boards to their decisions.</li>
+                <li><strong>Stack:</strong> plain HTML, CSS and JavaScript with no build step, deep links between views, and static hosting on Vercel.</li>
+              </ul>
+            </div>
+            <div class="case-col">
+              <h4>Learnings</h4>
+              <p>The hard part was the model, not the code. I had to decide what counts as a decision, a board and a role, so one data file could answer questions from every angle: by board, by decision and by person.</p>
+              <p>Rebuilding it for my portfolio taught me how to show client work without showing the client's data. A synthetic dataset on a public skeleton shows how the tool works and gives nothing away.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case panel">
+          <div class="case-top">
             <a class="case-shot" href="/projects/breeze-campus-crew" aria-label="Open the Breeze Campus Crew prototype">
               <span class="case-chrome" aria-hidden="true"><i></i><i></i><i></i><span>breeze-campus-crew.vercel.app</span></span>
               <img src="/assets/img/projects/breeze-campus-crew.jpg" alt="Breeze Campus Crew altitude dashboard: an ambassador at 18,420 ft with a climb chart through tiers from Ground to Stratosphere" width="1389" height="868" loading="lazy">
             </a>
             <div class="case-head">
-              <span class="case-idx">02 · Concept prototype</span>
+              <span class="case-idx">03 · Concept prototype</span>
               <h3>Breeze Campus Crew</h3>
               <p class="case-summary">A clickable prototype of a campus ambassador platform for Breeze Airways, built in about an hour during a case competition.</p>
               <div class="tag-row">
@@ -157,7 +203,7 @@
               <img src="/assets/img/projects/flashcard-app.jpg" alt="The Flashcard App's home screen: a My Decks page with a Create New Deck button" width="930" height="581" loading="lazy">
             </a>
             <div class="case-head">
-              <span class="case-idx">03 · Where it started</span>
+              <span class="case-idx">04 · Where it started</span>
               <h3>Flashcard App</h3>
               <p class="case-summary">My first web app: the first thing I built from the terminal in VS Code. It's simple on purpose, and it's here to show where I started.</p>
               <div class="tag-row">
