@@ -51,8 +51,10 @@ Still to do:
 
 ## 4. Cleanup and existing content
 
-- [ ] Portfolio: replace the "Your next project goes here" placeholder card with real projects
-- [ ] Portfolio: rewrite the generic "Interactive Learning Platform" project description
+- [x] Portfolio: replace the "Your next project goes here" placeholder card with real projects
+- [x] Portfolio: rewrite the generic "Interactive Learning Platform" project description (now "Flashcard App", pitched as my first web app)
+- [x] Portfolio: Featured Projects restacked top to bottom (Oracle, Breeze, Flashcard) with What it is / How it works / Learnings and color homepage screenshots
+- [ ] Flashcard App: preload a sample deck so visitors (and the screenshot) don't land on "No decks yet"
 - [ ] Essays: replace the 3 sample cards and `lorem-ipsum-post.html` with real essays
 
 ## 5. Essays page "Thoughts" feed (mockup built)

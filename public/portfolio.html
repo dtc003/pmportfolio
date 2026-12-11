@@ -54,128 +54,144 @@
 
     <section id="projects">
       <h2 class="section-heading"><span class="idx">02</span> Featured Projects</h2>
-      <div class="projects-grid">
+      <p class="section-lede">Three builds: a full product with a paywall that real teams use, a prototype made in an hour for a pitch, and the first web app I ever built.</p>
+      <div class="case-list">
 
-        <div class="project-card panel">
-          <div class="project-thumb">
-            <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Line chart of ambassadors climbing through altitude tiers over a season">
-              <defs>
-                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#2a2d38"/>
-                  <stop offset="100%" stop-color="#101217"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="150" fill="url(#g2)"/>
-              <g stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 6">
-                <line x1="0" y1="34" x2="400" y2="34"/>
-                <line x1="0" y1="66" x2="400" y2="66"/>
-                <line x1="0" y1="98" x2="400" y2="98"/>
-              </g>
-              <g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5">
-                <path d="M20 138 L80 128 L140 116 L200 104 L260 96 L300 88"/>
-                <path d="M20 138 L80 132 L140 124 L200 116 L260 106 L300 101"/>
-                <path d="M20 138 L80 122 L140 98 L200 78 L260 58 L300 46"/>
-              </g>
-              <path d="M20 138 L80 126 L140 108 L200 90 L260 72 L300 64" fill="none" stroke="#F4F5FA" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M312 60 L372 34" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="5 5"/>
-              <circle cx="372" cy="34" r="4.5" fill="#101217" stroke="#F4F5FA" stroke-width="2"/>
-              <g transform="translate(304 62) rotate(-22)" fill="#F4F5FA">
-                <path d="M-11 -1.8h18q5.5 0 6.2 1.8-0.7 1.8-6.2 1.8h-18z"/>
-                <path d="M1.4 -1.7l-4.8-9h-3.4l2.7 9zM1.4 1.7l-4.8 9h-3.4l2.7-9zM-8.2 -1.7l-2.8-4.8h-2l1.4 4.8zM-8.2 1.7l-2.8 4.8h-2l1.4-4.8z"/>
-              </g>
-            </svg>
-          </div>
-          <div class="project-body">
-            <h3>Breeze Campus Crew</h3>
-            <p>A clickable concept prototype of a campus ambassador program for Breeze Airways, built to test the idea with the brand team before a full build. Ambassadors earn BreezePoints for social challenges and climb in "altitude," while the team reviews posts and tracks reach.</p>
-            <div class="tag-row">
-              <span class="tag">Prototype</span>
-              <span class="tag">Loyalty</span>
-              <span class="tag">Social Analytics</span>
-            </div>
-            <div class="project-links">
-              <a href="/projects/breeze-campus-crew" class="btn btn-primary btn-sm">Try the Prototype</a>
-              <a href="https://github.com/dtc003/breeze-campus-crew" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+        <article class="case panel">
+          <div class="case-top">
+            <a class="case-shot" href="https://oracle-sand.vercel.app" target="_blank" rel="noopener" aria-label="Open Objection Oracle">
+              <span class="case-chrome" aria-hidden="true"><i></i><i></i><i></i><span>oracle-sand.vercel.app</span></span>
+              <img src="/assets/img/projects/objection-oracle.jpg" alt="Objection Oracle homepage: 'Hear it. Object. Win the argument.' with setup steps for rules of evidence and case law" width="1389" height="868" loading="lazy">
+            </a>
+            <div class="case-head">
+              <span class="case-idx">01 · Full-stack product</span>
+              <h3>Objection Oracle</h3>
+              <p class="case-summary">An AI trial-practice simulator for mock trial: object in real time, argue it out with AI opposing counsel, and get a graded ruling from an AI judge.</p>
+              <div class="tag-row">
+                <span class="tag">React + TS</span>
+                <span class="tag">OpenAI</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">Stripe</span>
+                <span class="tag">Voice</span>
+              </div>
+              <div class="project-links">
+                <a href="https://oracle-sand.vercel.app" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View Live</a>
+                <a href="https://github.com/dtc003/oracle" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              </div>
             </div>
           </div>
-        </div>
+          <div class="case-cols">
+            <div class="case-col">
+              <h4>What it is</h4>
+              <p>Objecting is the hardest mock trial skill to practice alone. You need a witness, opposing counsel and a judge in the room. The Oracle writes a full case and examination with evidence problems planted in it, then plays it out. You object to the question or the answer, argue with counsel, rebut, and get a ruling graded on your ground, rule citation and argument.</p>
+              <p>It's used by the BYU mock trial program I founded and by the high school and junior high teams I coach. It's built to be sold, with a free tier and a Pro paywall, though I haven't marketed it yet.</p>
+            </div>
+            <div class="case-col">
+              <h4>How it works</h4>
+              <ul>
+                <li><strong>Front end:</strong> React 19 and TypeScript on Vite, with the session run as a state machine (question, answer, objection, counsel, rebuttal, ruling).</li>
+                <li><strong>AI:</strong> Vercel serverless functions call OpenAI in JSON mode, streamed so long generations beat the edge timeout. The planted problems are the answer key, and the types you miss get planted more often.</li>
+                <li><strong>Voice (Pro):</strong> OpenAI text-to-speech gives counsel, witness and judge their own voices. Say "Objection!" to interrupt, and speech-to-text takes your argument.</li>
+                <li><strong>Accounts and payments:</strong> Firebase Auth and Firestore, with security rules so users can't change their own tier. Stripe Checkout, a billing portal, and a signature-verified webhook run the subscription lifecycle.</li>
+                <li><strong>Your own rules:</strong> upload a rulebook PDF, parsed in the browser with pdf.js, and every ruling cites it.</li>
+              </ul>
+            </div>
+            <div class="case-col">
+              <h4>Learnings</h4>
+              <p>I've built this over months, shipping versions to real users and changing it from their feedback. It's where I learned to run a product through the full SDLC in sprints instead of building in one push.</p>
+              <p>The idea was the easy part. Making it sellable meant auth, payments, webhooks and permission rules, all of which have to be right before anyone pays. Students and coaches using it every week showed me what mattered faster than any spec I could have written.</p>
+            </div>
+          </div>
+        </article>
 
-        <div class="project-card panel">
-          <div class="project-thumb">
-            <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Trial transcript with one line flagged by an objection">
-              <defs>
-                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#2a2d38"/>
-                  <stop offset="100%" stop-color="#101217"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="150" fill="url(#g3)"/>
-              <g font-family="Overpass Mono, monospace" font-size="11" font-weight="600" fill="rgba(255,255,255,0.35)">
-                <text x="52" y="34">Q</text><text x="52" y="58">A</text><text x="52" y="82">Q</text><text x="52" y="106">A</text><text x="52" y="130">Q</text>
-              </g>
-              <g fill="rgba(255,255,255,0.14)">
-                <rect x="68" y="26" width="170" height="9" rx="2"/>
-                <rect x="68" y="50" width="130" height="9" rx="2"/>
-                <rect x="68" y="98" width="150" height="9" rx="2"/>
-                <rect x="68" y="122" width="110" height="9" rx="2"/>
-              </g>
-              <rect x="68" y="74" width="168" height="9" rx="2" fill="#F4F5FA"/>
-              <path d="M242 78.5 L258 78.5" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-dasharray="3 3"/>
-              <rect x="262" y="66" width="76" height="25" rx="4" fill="none" stroke="#F4F5FA" stroke-width="1.5"/>
-              <text x="300" y="82.5" text-anchor="middle" font-family="Overpass, sans-serif" font-size="10" font-weight="800" letter-spacing="0.08em" fill="#F4F5FA">OBJECTION</text>
-              <g stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round">
-                <line x1="272" y1="118" x2="272" y2="126"/><line x1="278" y1="112" x2="278" y2="132"/><line x1="284" y1="106" x2="284" y2="138"/><line x1="290" y1="114" x2="290" y2="130"/><line x1="296" y1="109" x2="296" y2="135"/><line x1="302" y1="117" x2="302" y2="127"/><line x1="308" y1="112" x2="308" y2="132"/><line x1="314" y1="119" x2="314" y2="125"/><line x1="320" y1="115" x2="320" y2="129"/><line x1="326" y1="118" x2="326" y2="126"/><line x1="332" y1="120" x2="332" y2="124"/>
-              </g>
-            </svg>
-          </div>
-          <div class="project-body">
-            <h3>Objection Oracle</h3>
-            <p>An AI trial-practice simulator for mock trial competitors. It writes a full examination with evidence problems planted in it, then you object in real time, by voice in Pro, argue with AI opposing counsel and get a graded ruling from an AI judge.</p>
-            <div class="tag-row">
-              <span class="tag">AI</span>
-              <span class="tag">EdTech</span>
-              <span class="tag">Voice</span>
-            </div>
-            <div class="project-links">
-              <a href="https://oracle-sand.vercel.app" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View Live</a>
-              <a href="https://github.com/dtc003/oracle" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+        <article class="case panel">
+          <div class="case-top">
+            <a class="case-shot" href="/projects/breeze-campus-crew" aria-label="Open the Breeze Campus Crew prototype">
+              <span class="case-chrome" aria-hidden="true"><i></i><i></i><i></i><span>breeze-campus-crew.vercel.app</span></span>
+              <img src="/assets/img/projects/breeze-campus-crew.jpg" alt="Breeze Campus Crew altitude dashboard: an ambassador at 18,420 ft with a climb chart through tiers from Ground to Stratosphere" width="1389" height="868" loading="lazy">
+            </a>
+            <div class="case-head">
+              <span class="case-idx">02 · Concept prototype</span>
+              <h3>Breeze Campus Crew</h3>
+              <p class="case-summary">A clickable prototype of a campus ambassador platform for Breeze Airways, built in about an hour during a case competition.</p>
+              <div class="tag-row">
+                <span class="tag">Prototype</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">SVG Charts</span>
+                <span class="tag">Vercel</span>
+              </div>
+              <div class="project-links">
+                <a href="/projects/breeze-campus-crew" class="btn btn-primary btn-sm">Try the Prototype</a>
+                <a href="https://github.com/dtc003/breeze-campus-crew" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              </div>
             </div>
           </div>
-        </div>
+          <div class="case-cols">
+            <div class="case-col">
+              <h4>What it is</h4>
+              <p>For a case competition, Breeze Airways asked us to improve its college ambassador program. Working through the problem, we saw that software could close several of the gaps at once, so I built it.</p>
+              <p>Ambassadors earn BreezePoints for social challenges and climb in "altitude" through five tiers, competing as individuals and as campuses. The Breeze team reviews posts, builds challenges and tracks reach across Instagram, TikTok and X.</p>
+            </div>
+            <div class="case-col">
+              <h4>How it works</h4>
+              <ul>
+                <li><strong>One file, no back end:</strong> a single self-contained HTML page in plain JavaScript, hosted on Vercel. Sample data lives in memory.</li>
+                <li><strong>Connected state:</strong> approve a post in the team view, and the ambassador's altitude, tier, rank and notifications all update.</li>
+                <li><strong>Two roles:</strong> an ambassador app and a team dashboard, switchable from the profile menu, modeled on tools like SocialLadder and Dash Social.</li>
+                <li><strong>Hand-built charts:</strong> the altitude climb, sky leaderboard and campus balloons are SVG, with no charting library.</li>
+                <li><strong>Review queue:</strong> automatic checks for required tags and ad disclosure before a post is approved.</li>
+              </ul>
+            </div>
+            <div class="case-col">
+              <h4>Learnings</h4>
+              <p>This is the kind of mock-up I want to bring to engineers to walk through the value proposition, or to customers to get a real reaction, before anyone spends resources on a proper back end.</p>
+              <p>An hour of building changed the pitch: people react to a program they can click through in a way they never react to slides. Deciding what to leave out, like the database, logins and real integrations, is what made it fast.</p>
+            </div>
+          </div>
+        </article>
 
-        <div class="project-card panel">
-          <div class="project-thumb">
-            <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#2a2d38"/>
-                  <stop offset="100%" stop-color="#101217"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="150" fill="url(#g1)"/>
-              <circle cx="60" cy="40" r="24" fill="rgba(255,255,255,0.08)"/>
-              <circle cx="340" cy="110" r="46" fill="rgba(255,255,255,0.06)"/>
-              <path d="M0 110 L100 70 L200 100 L300 60 L400 90 L400 150 L0 150 Z" fill="rgba(0,0,0,0.35)"/>
-            </svg>
-          </div>
-          <div class="project-body">
-            <h3>Interactive Learning Platform</h3>
-            <p>A full-stack educational technology platform showcasing modern UX design, responsive architecture, and user-centered product development.</p>
-            <div class="tag-row">
-              <span class="tag">EdTech</span>
-              <span class="tag">Full-Stack</span>
-              <span class="tag">UX</span>
-            </div>
-            <div class="project-links">
-              <a href="https://learning-one-pink.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View Live</a>
+        <article class="case panel">
+          <div class="case-top">
+            <a class="case-shot" href="https://learning-one-pink.vercel.app/" target="_blank" rel="noopener" aria-label="Open the Flashcard App">
+              <span class="case-chrome" aria-hidden="true"><i></i><i></i><i></i><span>learning-one-pink.vercel.app</span></span>
+              <img src="/assets/img/projects/flashcard-app.jpg" alt="The Flashcard App's home screen: a My Decks page with a Create New Deck button" width="930" height="581" loading="lazy">
+            </a>
+            <div class="case-head">
+              <span class="case-idx">03 · Where it started</span>
+              <h3>Flashcard App</h3>
+              <p class="case-summary">My first web app: the first thing I built from the terminal in VS Code. It's simple on purpose, and it's here to show where I started.</p>
+              <div class="tag-row">
+                <span class="tag">Firebase</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">Vercel</span>
+              </div>
+              <div class="project-links">
+                <a href="https://learning-one-pink.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View Live</a>
+                <a href="https://github.com/dtc003/Learning" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="project-card panel add-project">
-          <div class="plus">+</div>
-          <p>Your next project goes here — duplicate a card above and swap in the details.</p>
-        </div>
+          <div class="case-cols">
+            <div class="case-col">
+              <h4>What it is</h4>
+              <p>I built this in a class. It's a flashcard app: create decks, add cards, flip through them in study mode, and test yourself in quiz mode with right and wrong answers tracked.</p>
+            </div>
+            <div class="case-col">
+              <h4>How it works</h4>
+              <ul>
+                <li><strong>Front end:</strong> one HTML file styled with Tailwind.</li>
+                <li><strong>Database:</strong> Firebase Firestore with real-time listeners, so decks stay in sync across devices.</li>
+                <li><strong>Accounts:</strong> Firebase anonymous sign-in gives every visitor their own private decks without a sign-up form, protected by Firestore security rules.</li>
+                <li><strong>Hosting:</strong> pushed to GitHub from the terminal and deployed on Vercel.</li>
+              </ul>
+            </div>
+            <div class="case-col">
+              <h4>Learnings</h4>
+              <p>This was the first time I built an app from the terminal, with a database connected in the background and hosting wired up. I learned how a front end, a database and a deploy fit together.</p>
+              <p>That loop of terminal, GitHub and Vercel set me up for Objection Oracle and every project since, where I've added the SDLC and sprints on top.</p>
+            </div>
+          </div>
+        </article>
 
       </div>
     </section>
