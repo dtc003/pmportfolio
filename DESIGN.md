@@ -31,6 +31,7 @@
 - **Text faint:** `#5B6078`
 - **Accent:** None as a UI color. The Earth hero visual (blues/whites/greens of real Blue Marble imagery) is the only color on the page. Buttons and links are monochrome (white/gray), inverting to filled-white-on-black on hover/focus.
 - **Portfolio project screenshots (exception, approved by Dallin 2026-12-11):** the Featured Projects case studies on `portfolio.html` show full-color screenshots of each app's real homepage, framed in a monochrome browser bar (`.case-shot`). Everything around them (type, tags, buttons, panels) stays monochrome. Files live in `public/assets/img/projects/`.
+- **Portfolio photos (same approval):** the About headshot and the case-competition photos under Awards & Honors are full color too.
 - **Semantic (used sparingly, e.g. form/link states only):** success `#3DD68C`, warning `#E8B339`, error `#E85D4A`, info `#6FA8E8` — desaturated, used only if a functional need arises (currently none on this static site).
 - **Dark mode:** This is a dark-only system by design (matches SpaceX, matches the starfield concept) — no light mode variant.
 
